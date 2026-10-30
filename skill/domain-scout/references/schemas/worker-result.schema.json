@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "domain-scout/worker-result.schema.json",
+  "title": "WorkerResult",
+  "description": "单个板块 Worker 的结构化交接(WORKER-RESULT:只回结构化结果+证据,不回传完整搜索过程)。这是 Aggregator 合并三份交付物的输入,也是 .audit.json 的来源。",
+  "type": "object",
+  "required": ["run_id", "section_id", "section_name", "status", "entries", "audit"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": { "type": "string" },
+    "section_id": { "type": "integer", "enum": [1, 2, 3, 4, 5, 6] },
+    "section_name": { "type": "string" },
+    "status": {
+      "enum": ["ok", "empty", "degraded"],
+      "description": "ok=有合格条目;empty=无合格源(需写四要素);degraded=部分条目未验证/受限"
+    },
+    "empty_statement": {
+      "type": "object",
+      "description": "status=empty 时必填:四要素,状态词三分(未找到/未验证/不适用)不得混用",
+      "required": ["result", "search_methods_tried"],
+      "additionalProperties": false,
+      "properties": {
+        "result": { "enum": ["not_found", "not_verified", "not_applicable"], "description": "状态词:未找到 / 未验证 / 不适用" },
+        "search_methods_tried": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "已尝试:关键词 / 平台 / 检索渠道" },
+        "closest_alternative": { "type": "string", "description": "最接近替代源(如有):与目标领域关联及局限" },
+        "limits": { "type": "string", "description": "检索局限:资源稀缺/公开信息不足/无法访问/尚未验证" }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "description": "入选条目(结构化事实来源)。数量是目标参考值,不足按规则如实报告,不凑数。",
+      "items": {
+        "type": "object",
+        "required": ["name", "url", "intro", "reason", "access"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "description": "官方名,保留原文" },
+          "url": { "type": "string", "format": "uri", "description": "官方主页/入口 URL" },
+          "kind": { "type": "string", "description": "条目子类型(平台/论文/数据集/人物/文章/项目/组织/会议 等)" },
+          "intro": { "type": "string", "description": "覆盖范围 / 内容定位 / 更新频率" },
+          "representative_content": {
+            "type": "array",
+            "description": "③代表性内容样例",
+            "items": {
+              "type": "object",
+              "required": ["title"],
+              "additionalProperties": false,
+              "properties": {
+                "title": { "type": "string" },
+                "authors": { "type": "array", "items": { "type": "string" } },
+                "year": { "type": ["integer", "string"] },
+                "url": { "type": "string", "format": "uri" },
+                "venue": { "type": "string" },
+                "date": { "type": "string", "description": "发布/更新日期(近期内容必填,用于新鲜度检查)" },
+                "is_classic": { "type": "boolean", "description": "经典/历史高价值=true(豁免时间窗,必须标注)" },
+                "note": { "type": "string", "description": "推荐理由/一句话定位" }
+              }
+            }
+          },
+          "reason": { "type": "string", "description": "推荐理由:垂直度/权威性/独家视角/为何值得长期关注" },
+          "access": {
+            "type": "object",
+            "description": "⑤访问入口 + 追踪入口(机制在、监控不在)",
+            "required": ["track_url", "track_type"],
+            "additionalProperties": false,
+            "properties": {
+              "track_url": { "type": "string", "format": "uri" },
+              "track_type": {
+                "enum": ["subscribable", "followable", "re-searchable", "manual"],
+                "description": "可直接订阅(RSS/Newsletter)/ 可关注(GitHub Watch、社交)/ 可重复检索(arXiv、Scholar 检索式)/ 人工查看(官网、会议日历)"
+              },
+              "track_hint": { "type": "string", "description": "如 arXiv 检索式、RSS 地址、Repo Watch 路径" }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "description": "支撑本条目的证据 URL(可落地、可验证)。无引用论断也要给来源。",
+            "items": { "type": "string", "format": "uri" }
+          },
+          "verification": {
+            "type": "object",
+            "description": "Skill 自检 + L1 可回填",
+            "additionalProperties": false,
+            "properties": {
+              "link_status": { "enum": ["PASS", "WARN", "FAIL", "NOT_CHECKED"] },
+              "meta_status": { "enum": ["PASS", "WARN", "FAIL", "NOT_CHECKED", "NA"], "description": "论文/数据集元数据核验(S2/OpenAlex/DOI)" },
+              "freshness": { "type": "string", "description": "新鲜度判定(如 within_3m / within_6m / classic)" },
+              "notes": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "candidates_rejected": {
+      "type": "array",
+      "description": "审计用:候选但被否决的来源及理由(决策日志,非原始数据仓库)",
+      "items": {
+        "type": "object",
+        "required": ["name", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "reason": { "type": "string", "description": "淘汰原因:质量不足/不相关/非垂直/重复/无法验证 等" }
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "description": "检索决策摘要(供失败诊断/遗漏归因,不保存思维链或大段原文)",
+      "required": ["queries"],
+      "additionalProperties": false,
+      "properties": {
+        "queries": { "type": "array", "items": { "type": "string" }, "description": "本板块实际使用的主要检索式(中英)" },
+        "sources_used": { "type": "array", "items": { "type": "string" }, "description": "如 openalex / s2 / github_api / portal / web_search" },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "目标 vs 实际",
+          "properties": {
+            "target": { "type": "integer" },
+            "found": { "type": "integer" },
+            "selected": { "type": "integer" },
+            "rejected": { "type": "integer" }
+          }
+        },
+        "anomalies": { "type": "array", "items": { "type": "string" }, "description": "异常:反爬/限速/登录墙/超时 等(403/429/登录限不得直接判资源不存在)" }
+      }
+    }
+  }
+}

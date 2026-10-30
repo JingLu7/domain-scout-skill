@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "domain-scout/audit.schema.json",
+  "title": "DomainScoutAudit",
+  "description": "source-maps/<domain-slug>.audit.json —— 可追溯的检索与筛选决策日志。定位:决策日志,不是原始搜索结果仓库。不保存完整思维链、不保存大段搜索结果原文;记录关键词、候选、入选/淘汰理由、异常与执行统计,用于失败诊断与遗漏归因。与 report json 共享 run_id 与 generated_at。",
+  "type": "object",
+  "required": ["run_id", "generated_at", "domain_slug", "sections"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": { "type": "string" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "domain_name": { "type": "string" },
+    "domain_slug": { "type": "string" },
+    "plan": {
+      "type": "object",
+      "description": "领域拆解快照(来自 domain-plan),便于复跑归因",
+      "additionalProperties": false,
+      "properties": {
+        "keywords": { "type": "object" },
+        "sub_directions": { "type": "array", "items": { "type": "string" } },
+        "boundaries": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "includes": { "type": "array", "items": { "type": "string" } },
+            "excludes": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "gate_decision": { "enum": ["clear", "confirmed_after_pause"] }
+      }
+    },
+    "time_windows": {
+      "type": "object",
+      "description": "本次运行采用的新鲜度窗口(可配置,非绝对限制;经典/历史高价值豁免但须标注)",
+      "additionalProperties": false,
+      "properties": {
+        "window_3m": { "type": "string", "description": "用于板块 3/4,如 '2026-07-30,2026-10-30'" },
+        "window_6m": { "type": "string", "description": "用于板块 6,如 '2026-04-30,2026-10-30'" },
+        "classic_exempt": { "const": true }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "Worker 独立预算与用量(独立预算/失败隔离/定向重试 的证据)",
+      "additionalProperties": false,
+      "properties": {
+        "per_worker": { "type": "object", "additionalProperties": true },
+        "retries": { "type": "array", "items": { "type": "string" }, "description": "定向重试运行记录,如 'section-4 retry: news portal 反爬' " }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["section_id", "status", "queries", "selected", "rejected"],
+        "additionalProperties": false,
+        "properties": {
+          "section_id": { "type": "integer", "enum": [1, 2, 3, 4, 5, 6] },
+          "status": { "enum": ["ok", "empty", "degraded", "failed"] },
+          "queries": { "type": "array", "items": { "type": "string" }, "description": "实际检索式(中英),不含结果原文" },
+          "sources_used": { "type": "array", "items": { "type": "string" } },
+          "selected": {
+            "type": "array",
+            "description": "入选条目摘要(名称/板块/一句理由),与 report.json 的条目对应",
+            "items": {
+              "type": "object",
+              "required": ["name", "reason"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "url": { "type": "string" },
+                "reason": { "type": "string" }
+              }
+            }
+          },
+          "rejected": {
+            "type": "array",
+            "description": "淘汰候选及理由(为何不是它——遗漏归因的核心)",
+            "items": {
+              "type": "object",
+              "required": ["name", "reason"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string" },
+                "url": { "type": "string" },
+                "reason": { "type": "string" }
+              }
+            }
+          },
+          "anomalies": { "type": "array", "items": { "type": "string" }, "description": "反爬/限速/登录墙/超时/工具不可用(如 web_search 缺 key)等;403/429/登录限不得直接判资源不存在" },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": { "type": "integer" },
+              "found": { "type": "integer" },
+              "selected": { "type": "integer" },
+              "rejected": { "type": "integer" }
+            }
+          }
+        }
+      }
+    },
+    "self_check": {
+      "type": "object",
+      "description": "内置自检执行统计(与 report.json 的 self_check 同源)",
+      "additionalProperties": false,
+      "properties": {
+        "link_total": { "type": "integer" },
+        "link_pass": { "type": "integer" },
+        "link_warn": { "type": "integer" },
+        "link_fail": { "type": "integer" },
+        "actions": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

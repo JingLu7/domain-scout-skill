@@ -1,0 +1,3 @@
+# 运行输出默认不入库;验收域报告签核后按需提交(git add -f source-maps/embodied-ai/*)
+*
+!.gitignore

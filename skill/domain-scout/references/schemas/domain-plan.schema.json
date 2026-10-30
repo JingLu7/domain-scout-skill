@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "domain-scout/domain-plan.schema.json",
+  "title": "DomainPlan",
+  "description": "Planner(领域拆解 Agent)的结构化输出。歧义门禁为 needs_confirmation 时,流程暂停,等待用户确认后再启动六个 Worker。",
+  "type": "object",
+  "required": ["run_id", "domain_name", "domain_slug", "keywords", "sub_directions", "boundaries", "gate"],
+  "additionalProperties": false,
+  "properties": {
+    "run_id": { "type": "string", "description": "本次运行唯一 id(三份交付物共享)" },
+    "domain_name": { "type": "string", "description": "用户输入的领域名(原文)" },
+    "domain_slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "文件 slug,如 embodied-ai" },
+    "report_language": { "const": "zh", "description": "报告正文中文,官方名与链接保留原文" },
+    "weight": {
+      "type": "object",
+      "description": "学术/产业权重,和为 1。默认等权重。",
+      "required": ["academic", "industry"],
+      "additionalProperties": false,
+      "properties": {
+        "academic": { "type": "number", "minimum": 0, "maximum": 1 },
+        "industry": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "keywords": {
+      "type": "object",
+      "description": "中英双路检索关键词矩阵",
+      "required": ["zh", "en"],
+      "additionalProperties": false,
+      "properties": {
+        "zh": { "type": "array", "items": { "type": "string" }, "minItems": 3 },
+        "en": { "type": "array", "items": { "type": "string" }, "minItems": 3 }
+      }
+    },
+    "sub_directions": {
+      "type": "array",
+      "minItems": 2,
+      "description": "细分方向(含中英文名称与简要边界说明)",
+      "items": {
+        "type": "object",
+        "required": ["name_zh", "name_en"],
+        "additionalProperties": false,
+        "properties": {
+          "name_zh": { "type": "string" },
+          "name_en": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "boundaries": {
+      "type": "object",
+      "description": "研究边界",
+      "required": ["includes", "excludes"],
+      "additionalProperties": false,
+      "properties": {
+        "includes": { "type": "array", "items": { "type": "string" } },
+        "excludes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "search_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paths": { "type": "array", "items": { "type": "string" }, "description": "如 OpenAlex / S2 / Crossref / GitHub API / 门户抓取 / web 搜索(可用时)" },
+        "windows": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "时间窗:3 个月 → 板块 3/4 近期内容;6 个月 → 板块 6 动态与会议;经典论文与历史高价值内容豁免但必须标注",
+          "properties": {
+            "recent_3m_sections": { "type": "array", "items": { "enum": [3, 4] } },
+            "recent_6m_sections": { "type": "array", "items": { "enum": [6] } },
+            "classic_exempt": { "const": true }
+          }
+        }
+      }
+    },
+    "gate": { "enum": ["clear", "needs_confirmation"], "description": "明确领域=clear 直跑;实质性歧义=needs_confirmation,暂停一次" },
+    "ambiguities": { "type": "array", "items": { "type": "string" }, "description": "needs_confirmation 时列出歧义点与拟定拆解方案" }
+  }
+}
