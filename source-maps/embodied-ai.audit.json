@@ -1,0 +1,714 @@
+{
+  "run_id": "20261030-110347-embodied",
+  "generated_at": "2026-11-02T06:57:45Z",
+  "domain_name": "具身智能/机器人",
+  "domain_slug": "embodied-ai",
+  "plan": {
+    "keywords": {
+      "zh": [
+        "具身智能",
+        "机器人操作",
+        "模仿学习",
+        "视觉语言动作模型",
+        "仿真到现实迁移",
+        "人形机器人"
+      ],
+      "en": [
+        "embodied AI",
+        "robot manipulation",
+        "imitation learning",
+        "vision-language-action",
+        "sim-to-real",
+        "humanoid robot"
+      ]
+    },
+    "sub_directions": [
+      "操作",
+      "导航与运动",
+      "模仿学习与VLA",
+      "仿真与Sim2Real",
+      "多模态感知",
+      "人形机器人"
+    ],
+    "boundaries": {
+      "includes": [
+        "软硬件一体机器人系统"
+      ],
+      "excludes": [
+        "纯CV/NLP无具身",
+        "纯机械结构",
+        "纯消费数码"
+      ]
+    },
+    "gate_decision": "clear"
+  },
+  "time_windows": {
+    "window_3m": "2026-07-30,2026-10-30",
+    "window_6m": "2026-04-30,2026-10-30",
+    "classic_exempt": true
+  },
+  "budget": {
+    "per_worker": "见各板块 anomalies(独立预算/失败隔离/定向重试 记录)",
+    "retries": [
+      "首轮 6 worker 全部未落盘 → 重试运行(run 内二次)"
+    ]
+  },
+  "sections": [
+    {
+      "section_id": 1,
+      "status": "ok",
+      "queries": [
+        "RT-2 Vision-Language-Action Models Transfer Web Knowledge to Robot Bodies (OpenAlex title.search, 0 命中 → DOI 过滤 1 命中)",
+        "RT-2 Vision-Language-Action Models Transfer Web Knowledge to Robotic Control (OpenAlex title.search 命中 W4385473486)",
+        "RT-2 robot Bengio brohan (OpenAlex search, 460 命中, Top1 SARA-RT ICRA 2024, 非 RT-2 原始)",
+        "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (OpenAlex title.search, 命中 W4385430674)",
+        "OpenVLA An Open-Source Vision-Language-Action Model (OpenAlex title.search, 命中 W4399695759)",
+        "DROID A Large-Scale In-The-Wild Robot Manipulation Dataset (OpenAlex title.search, 命中 W4402354047)",
+        "π0 A Vision-Language-Action Flow Model for General Robot Control (OpenAlex title.search, 0 命中 → DOI 过滤命中 W4414079054 RSS / W4404350116 arXiv)",
+        "vision-language-action robot (OpenAlex search, from_publication_date 2026-01-01, sort by cited_by_count desc, 26009 命中, Top1 IJCV 综述, 无单篇 VLA SOTA)",
+        "humanoid robot locomotion (OpenAlex search, from 2025-06-01, sort by cited_by_count desc, 2950 命中, Top1 NaVILA RSS 2025, Top4 ManiSkill3 RSS 2025)",
+        "embodied AI robot manipulation (OpenAlex search, from 2025-07-01, sort by cited_by_count desc, 命中含 IJCV 综述 / YOLOv12 果园检测 / Edge-Cloud survey, 无单篇 VLA SOTA)",
+        "具身智能 机器人 操作 (OpenAlex search, 23434 命中, Top1 2026 中文综述, 非国际旗舰, 拒绝)",
+        "RT-2+Vision-Language-Action+Models+Transfer+Web+Knowledge+to+Control+General+Robot+Bodies (Crossref query.bibliographic, 406492 命中, Top1 RT-2 Review AETR 2025, 拒绝)",
+        "cat:cs.RO AND abs:manipulation (arXiv API, sortBy submittedDate desc, 12 条, 最新 2026.10.30 MotorSense)",
+        "vision-language-action (arXiv API, sortBy submittedDate desc, 15 条, 最新 2026.10.29 HiFOR / WorldBridge)",
+        "Robotics: Science and Systems (OpenAlex sources search, 命中 S4210169774 = IEEE RA-L, RSS URL 未直接命中)",
+        "IEEE Robotics and Automation Letters (OpenAlex sources search, 命中 S4210169774, ISSN 2377-3774)"
+      ],
+      "sources_used": [
+        "openalex",
+        "crossref",
+        "arxiv_api",
+        "pmlr",
+        "ieee_ral (403/418, 改用 openalex source 页)",
+        "arxiv_rss",
+        "roboticsproceedings_org"
+      ],
+      "selected": [
+        {
+          "name": "arXiv (cs.RO — Robotics)",
+          "url": "https://arxiv.org/list/cs.RO/recent",
+          "reason": "具身智能领域时效性第一入口:板块内所有经典论文(RT-2/OpenVLA/π₀ arXiv 版)首发或同步于此;cs.RO 是机器人系统论文(软硬件一体)最集中的分类,与领域边界完全吻合。"
+        },
+        {
+          "name": "Robotics: Science and Systems (RSS) — proceedings",
+          "url": "https://roboticsproceedings.org/",
+          "reason": "具身智能领域系统论文(软硬件一体)最重要的正式发表渠道之一,与『纳入软硬件一体、排除纯算法』的领域边界高度匹配;论文集全免费开放,可逐届复查。"
+        },
+        {
+          "name": "IEEE Robotics and Automation Letters (RA-L)",
+          "url": "https://openalex.org/sources/S4210169774",
+          "reason": "RA-L 是具身智能领域发文量大、覆盖面广的正式期刊渠道,人形机器人/操作方向论文高频发表于此(实测样例:EMOTION 2025);OpenAlex 源页完整可免 key 检索。"
+        },
+        {
+          "name": "Conference on Robot Learning (CoRL) — PMLR volumes",
+          "url": "https://proceedings.mlr.press/v270/",
+          "reason": "CoRL 是 VLA/模仿学习方向论文首发率最高的会议,本板块多篇关键论文(π₀、OpenVLA 扩展)的扩展版/相关 work 均发表于此;PMLR 全免费,论文集可逐年追踪。"
+        },
+        {
+          "name": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+          "url": "https://arxiv.org/abs/2307.15818",
+          "reason": "VLA 范式开山之作:首次将 web 规模预训练知识迁移到机器人操作,是理解当今 RT/OpenVLA/π₀ 系列工作的起点;经典论文,豁免时间窗。"
+        },
+        {
+          "name": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT)",
+          "url": "https://doi.org/10.15607/rss.2023.xix.016",
+          "reason": "高被引基准(674 引,OpenAlex 实测)且是低算力/低成本硬件路线的奠基论文,与领域『软硬件一体』边界高度匹配;经典,豁免时间窗。"
+        },
+        {
+          "name": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+          "url": "https://doi.org/10.15607/rss.2024.xx.120",
+          "reason": "大规模 in-the-wild 操作数据集的奠基工作,是 VLA 训练数据的关键来源;98 位作者体现跨机构协作,是领域数据基础设施级贡献(2024-07-15 发布,日期已如实标注,按 §7 保留)。"
+        },
+        {
+          "name": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "url": "https://arxiv.org/abs/2406.09246",
+          "reason": "VLA 模型民主化关键里程碑:开放权重+开放训练代码,是研究者可复现/可微调的 VLA 基线(2024-06-13 发布,日期已如实标注,超 6 个月窗口按 §7 标注保留)。"
+        },
+        {
+          "name": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+          "url": "https://doi.org/10.15607/rss.2025.xxi.010",
+          "reason": "VLA flow model 方向关键进展:RSS 2025 收录,295 引(OpenAlex 实测),代表 2025 年 VLA 方向最新 SOTA 之一(超出 6 个月窗口,按 §7 日期如实标注保留)。"
+        }
+      ],
+      "rejected": [
+        {
+          "name": "RT-2: Vision-Language-Action Models for Generalizable Robotic Control: A Comprehensive Review",
+          "url": "https://doi.org/10.56028/aetr.15.1.1423.2025",
+          "reason": "OpenAlex W7115173203 实测: 2025 年 Advances in Engineering Technology Research 综述,无作者列表, cited 2,与 RT-2 原始论文(OpenAI/DeepMin"
+        },
+        {
+          "name": "SARA-RT: Scaling up Robotics Transformers with Self-Adaptive Robust Attention",
+          "url": "https://doi.org/10.1109/icra57147.2024.10611597",
+          "reason": "OpenAlex 实测: ICRA 2024 论文, cited 较低(2024 年新发),非经典/高被引基准,非板块级关键论文,拒绝"
+        },
+        {
+          "name": "NaVILA: Legged Robot Vision-Language-Action Model for Navigation",
+          "url": "https://openalex.org/W4414050442",
+          "reason": "OpenAlex 实测: RSS 2025, cited 55,方向为导航+VLA(非操作),与板块重点(操作/VLA 模型)部分重叠,非板块级关键,拒绝"
+        },
+        {
+          "name": "基于视觉语言模型的具身智能机器人操作研究",
+          "url": "https://doi.org/10.37155/2717-5170-0805-3",
+          "reason": "OpenAlex 实测: 2026 年中文综述(电子通信与计算机科学),被引数据缺失,非国际旗舰,中文源客观少,如实标注不入选"
+        },
+        {
+          "name": "IEEE Robotics and Automation Letters (RA-L) RSS feed",
+          "url": "https://ieeexplore.ieee.org/rss?issn=2377-3774",
+          "reason": "curl 实测 418/302,IEEE Xplore 反爬拦截(非资源不存在);已改用 OpenAlex source 页作为主入口,RA-L RSS 不作为平台条目"
+        }
+      ],
+      "anomalies": [
+        "Semantic Scholar API 连续 2 次 429 (Too Many Requests),已按任务书降频处理,改用 OpenAlex + Crossref + arXiv API 代替;S2 不作为本 run 的数据源",
+        "IEEE Xplore (ieeexplore.ieee.org) 对 RSS/落地页反爬: 无 UA 时 418, Chrome UA 时 302 跳转, RA-L 主页 404 / 403(反爬,非资源不存在);已改用 OpenAlex source 页 (https://openalex.org/sources/S4210169774) 作为 RA-L 平台条目入口",
+        "arXiv API 在 export.arxiv.org 下 HTTPS 可达 (200),但 http:// 首次返回 0 字节;已改用 https://export.arxiv.org 成功,arXiv API 检索式正常",
+        "π₀ / RT-2 在 OpenAlex title.search 过滤下分别仅 0/1 命中(特殊字符 π 与 hyphen 匹配不稳定),已改用 DOI 过滤(10.48550/arxiv.2307.15818 命中 W4385473486)与 search 过滤交叉核验,元数据以 API 返回为准",
+        "web_search / web_fetch 工具本环境不可用(缺 key),全部检索改用 curl(OpenAlex/Crossref/arXiv API/站点页面);按任务书记录,不判为资源不存在",
+        "HuggingFace 被环境阻断,未使用(按任务书禁令)"
+      ],
+      "counts": {
+        "target": 9,
+        "found": 14,
+        "selected": 9,
+        "rejected": 5
+      }
+    },
+    {
+      "section_id": 2,
+      "status": "degraded",
+      "queries": [
+        "EN(Planner 关键词,用于候选定位/核验): robot learning dataset / manipulation dataset / embodied AI benchmark / sim-to-real dataset / open-x embodied / humanoid robot dataset / robotics simulation benchmark",
+        "ZH(Planner 关键词): 机器人学习数据集 / 操作数据集 / 具身智能基准 / 仿真到现实数据集 / 人形机器人数据集 — 中文检索通道本环境不可用,仅用作候选命名核对,未产出独立证据",
+        "OpenAlex title search: Open X-Embodiment Robotic Learning Datasets;DROID Large-Scale In-the-Wild Robot Manipulation Dataset",
+        "arXiv abs 直验: 2310.08864 / 2403.12945(DROID) / 2503.06669(AgiBot World) / 2307.00595(RH20T) / 2112.03227(CALVIN) / 2406.02523(RoboCasa) / 2410.00425(ManiSkill3) / 2308.12952(BridgeData V2) / 2302.04659(ManiSkill2)",
+        "官方页抓取: github.com/google-deepmind/open_x_embodiment / droid-dataset.github.io / agibot-world.com / rh20t.github.io / robocasa.ai / maniskill.readthedocs.io / github.com/mees/calvin"
+      ],
+      "sources_used": [
+        "arxiv",
+        "openalex",
+        "github_portal",
+        "official_portal",
+        "curl_direct"
+      ],
+      "selected": [
+        {
+          "name": "Open X-Embodiment (OXE) — Google DeepMind 官方托管仓库",
+          "url": "https://github.com/google-deepmind/open_x_embodiment",
+          "reason": "具身智能操作方向数据基础设施级平台:跨机构最大规模标准化机器人数据集的官方出口,RT-X 通用策略的研究基础,长期追踪具身数据进展的首选入口。"
+        },
+        {
+          "name": "RoboCasa (含 RoboCasa365)",
+          "url": "https://robocasa.ai/",
+          "reason": "具身仿真与 Sim2Real 方向目前更新最活跃的大规模基准:场景/任务/标注三者齐备,且维持社区排行榜,适合持续追踪通用策略在各实验室外的可复现进展。"
+        },
+        {
+          "name": "ManiSkill 3",
+          "url": "https://maniskill.readthedocs.io/",
+          "reason": "具身仿真数据生产与策略评测的主力开源引擎之一(GPU 并行吞吐 + 现成 VLA 基线),论文/文档/社区(Discord)活跃,适合追踪 sim2real 工具链演进;原站 manischool.github.io 已 404,官方入口迁"
+        },
+        {
+          "name": "Open X-Embodiment (OXE) 数据集",
+          "url": "https://arxiv.org/abs/2310.08864",
+          "reason": "具身操作数据的事实标准基准:规模与多机构多样性无可替代,RT-X 证明跨 embodiment 正迁移,后续 VLA/操作模型普遍以其为预训练底座,必须长期追踪。"
+        },
+        {
+          "name": "DROID (Distributed Robot Interaction Dataset)",
+          "url": "https://droid-dataset.github.io/",
+          "reason": "与 OXE 互补的真实世界大规模基准:统一硬件 + 野采场景多样性最强之一,RSS 2024 发表,是 sim-free 操作泛化研究的标准训练集,需长期跟踪其标注/扩集更新。"
+        },
+        {
+          "name": "AgiBot World",
+          "url": "https://agibot-world.com/",
+          "reason": "2025 年以来真机数据规模最大的公开数据集之一,代表国内具身数据基础设施最高水平,且给出基于其的 GO-1 通用策略对比结果,对判断具身数据 scale-up 路线有直接参考价值。"
+        },
+        {
+          "name": "RH20T",
+          "url": "https://rh20t.github.io/",
+          "reason": "多模态(力/触觉/音频)真机数据的稀缺公开源,one-shot 技能学习方向的事实基准,许可条款分商用/非商用两档明确标注,值得作为多模态感知方向的持续数据源。"
+        },
+        {
+          "name": "CALVIN (Composing Actions from Language and Vision)",
+          "url": "https://github.com/mees/calvin",
+          "reason": "VLA/语言条件操作方向的经典仿真基准,引用面极广(几乎所有 VLA 工作都会报 CALVIN ABCD 泛化分数),虽为 2021 年发布仍是长期追踪的固定评测标尺,经典豁免时间窗。"
+        }
+      ],
+      "rejected": [
+        {
+          "name": "Hugging Face datasets(机器人数据集门户)",
+          "url": "https://huggingface.co/api/datasets",
+          "reason": "本环境 HF 被阻断(curl 000 无响应),无法验证;OXE/DROID/AgiBot 的 HF 托管镜像信息改以官方 GitHub/GCS/Google Drive 渠道标注,平台条目不单独立项。"
+        },
+        {
+          "name": "Papers with Code datasets 频道",
+          "url": "https://paperswithcode.com/datasets",
+          "reason": "/datasets 与 api/v1/datasets 均 302 重定向至 huggingface.co/papers/trending(数据集服务已迁移 HF),本环境两者皆不可用,无法作为证据源。"
+        },
+        {
+          "name": "BridgeData V2",
+          "url": "https://arxiv.org/abs/2308.12952",
+          "reason": "arXiv 2308.12952 可验证(60,096 轨迹/24 环境/低成本 YARM 真机),但其项目页 rail.eecs.berkeley.edu/projects/bridge/ 已 404,且数据已合入 OXE(经 GCS 分"
+        },
+        {
+          "name": "LIBERO",
+          "url": "https://arxiv.org/abs/2403.12945",
+          "reason": "arXiv 2403.12945 可验证,但原主页 libero.research.buaa.edu.cn 本环境 000 无响应、GitHub 仓库亦超时,官方主页无法实测,元数据核验链不完整,本轮淘汰;后续可用 arXiv 页兜底补入。"
+        },
+        {
+          "name": "AI2-THOR",
+          "url": "https://allthor.allen.ai/",
+          "reason": "allthor.allen.ai 本环境 000 无响应无法验证;且其定位偏室内导航交互仿真,与操作方向主线有距离,本轮不入选(ManiSkill3 已覆盖其场景数据用途)。"
+        },
+        {
+          "name": "ManiSkill 原站 manischool.github.io",
+          "url": "https://manischool.github.io/",
+          "reason": "404,原站已下线;改为官方 readthedocs(ManiSkill 3)入口,平台条目已选 readthedocs。"
+        }
+      ],
+      "anomalies": [
+        "HuggingFace 本环境被阻断: huggingface.co/api/datasets 与页面均 curl 000 无响应;OXE/DROID/AgiBot World 的 HF 数据镜像与许可页无法直验,获取方式与许可改用官方 GitHub/GCS/Google Drive/论文页信息并逐条标注。",
+        "Papers with Code 数据集服务迁移: paperswithcode.com/datasets 与 /api/v1/datasets 均 302 重定向至 huggingface.co/papers/trending,两条路在本环境均不可用,PwC 数据集频道本轮弃用。",
+        "web_search / web_fetch 不可用(DeepSeek 搜索缺 API key,报 no API key for DEEPSEEK_API_KEY):双语双路中的中文检索路无可用通道,中文关键词未产出独立证据,仅用于候选命名核对;全部检索改由 curl 直连替代。",
+        "github.com 不稳定:多次间歇 000 超时(open_x_embodiment、mees/calvin 重试成功;haosulab/ManiSkill 与 Lifelong-Robot-Learning/LIBERO 始终 000),涉及 GitHub 的 URL 均已重试≥3 次,超时项标 WARN 或列入淘汰原因,未直接判资源不存在。",
+        "agibot-world.com 为 JS SPA:curl 仅得 <title>AGIBOT WORLD(14 字符正文),官网规模/许可无文本依据,数据事实以 arXiv 2503.06669 摘要为准,许可条款未验证。",
+        "DROID 官网未标注许可条款:仅声明 'open source the full dataset',许可细则(通常载于 HF 镜像)本环境无法核验,已在条目中如实标注缺口。",
+        "allthor.allen.ai 000 无响应;libero.research.buaa.edu.cn 000 无响应;manischool.github.io 404;rail.eecs.berkeley.edu/projects/bridge/ 404。",
+        "arXiv 2503.06669 初判为 DROID,实际标题为 AgiBot World Colosseo(DROID 为 2403.12945),抓取摘要后已纠正,两数据集分别核验。"
+      ],
+      "counts": {
+        "target": 8,
+        "found": 14,
+        "selected": 8,
+        "rejected": 6
+      }
+    },
+    {
+      "section_id": 3,
+      "status": "ok",
+      "queries": [
+        "EN: OpenAlex /authors?search=embodied AI robot learning(0 结果)",
+        "EN: OpenAlex /authors?search=humanoid robots(0 结果)",
+        "EN: OpenAlex /authors?search=robot learning(仅 1 条无关)",
+        "EN: OpenAlex /authors?search=vision language action(0 结果)",
+        "EN: OpenAlex /authors?search=humanoid robot locomotion manipulation(0 结果)",
+        "EN: OpenAlex /authors?search=Pieter Abbeel / Sergey Levine / Chelsea Finn / Kevin Zakka / Karol Hausman(按 cited_by_count 核验)",
+        "EN: OpenAlex /works?filter=author.id:<id>,from_publication_date:2026-07-30,to_publication_date:2026-11-02(Levine/Finn/Abbeel 窗内新论文)",
+        "ZH: 具身智能 研究者 / 机器人学习 实验室 / 人形机器人 研究(web_search 缺 key 不可用,中文检索未执行,见 anomaly)",
+        "EN: curl 个人主页可达性实测:cs.berkeley.edu/~svlevine, cs.berkeley.edu/~pabbeel, rll.berkeley.edu/people.html, profiles.stanford.edu/chelsea-finn, kzakka.com, karolhausman.github.io, pi.website(+blog/api-beta), covariant.ai, skild.ai, physicalintelligence.company 等",
+        "EN: GitHub API:repos/tonyzhaozh/ALOHA/contributors, repos/mujocolab/mjlab(元数据+releases:v1.6.0 2026-08-09 等)",
+        "EN: arXiv abs 逐篇核验:1502.05477 1703.03400 1801.01290 2209.07753 2304.04150 2304.13705 2410.24164 2502.08844 2601.22074 2609.18207 2610.05882 2610.07056 2610.22496 2610.28480"
+      ],
+      "sources_used": [
+        "openalex",
+        "arxiv",
+        "github_api",
+        "portal(个人主页/机构官网/公司官网)",
+        "curl 直连(web_search/web_fetch 不可用)"
+      ],
+      "selected": [
+        {
+          "name": "Sergey Levine",
+          "url": "http://cs.berkeley.edu/~svlevine/",
+          "reason": "具身智能学术节点核心人物:RAIL 是机器人学习头部 lab,Levine 是高被引作者(OpenAlex:Berkeley 作者记录 cited_by_count 约 8.9 万,718 篇),长期输出机器人 RL/IL/VLA 代表性算"
+        },
+        {
+          "name": "Pieter Abbeel",
+          "url": "https://www.cs.berkeley.edu/~pabbeel/",
+          "reason": "具身智能学术+产业双节点核心人物:RL/元学习经典作者,其创业公司 Covariant 是机器人基础模型代表性创业公司;跟踪他的主页/Covariant 发布可覆盖学术进展与产业落地两条线。"
+        },
+        {
+          "name": "Chelsea Finn",
+          "url": "https://profiles.stanford.edu/chelsea-finn",
+          "reason": "具身智能学术节点核心人物:MAML(第一作者)与 ALOHA(合著)两大代表性工作的共同核心作者,少样本 RL/模仿学习/VLA 方向头部,其 Stanford 实验室持续输出机器人学习新方法;近 3 个月有高质量窗内论文。"
+        },
+        {
+          "name": "Kevin Zakka",
+          "url": "https://kzakka.com/",
+          "reason": "具身智能开源节点核心人物:MuJoCo 机器人学习仿真栈(mjlab/mjviser/MuJoCo Playground)核心作者,GitHub 贡献证据可查;其发布节奏是观察具身仿真/全身控制/sim2real 开源进展的关键信号源。"
+        },
+        {
+          "name": "Karol Hausman",
+          "url": "https://karolhausman.github.io/",
+          "reason": "具身智能产业前沿节点核心人物:Google Robotics → RT-1/SayCan → PI 的连续主创,VLA/具身多模态模型路线的学术-产业桥梁;跟踪其个人主页与 PI 官网博客可覆盖该路线的模型发布与产业动态。"
+        }
+      ],
+      "rejected": [
+        {
+          "name": "Iagnemma(域名停泊,身份未核验)",
+          "url": "https://iagnemma.com/",
+          "reason": "无法验证:iagnemma.com 实测为停泊域名(afternic 出售页),非人物主页;未找到可核验的官方主页,按'不可验证不收录'否决。"
+        },
+        {
+          "name": "Karl Hausman(钢琴家)",
+          "url": "https://karlhausman.com/",
+          "reason": "同名不同人:karlhausman.com 为贝克斯郡钢琴家个人站,与具身智能无关,否决(注意与 Karol Hausman 区分,后者以 karolhausman.github.io 入选)。"
+        },
+        {
+          "name": "Yuke Zhu",
+          "url": "https://www.cslab.cmu.edu/people/yuke-zhu/",
+          "reason": "无法验证:多个主页变体(cslab.cmu.edu、yukezhu.com、yukezhu.github.io、HKU 页)在本环境全部 DNS 失败/超时,无法实测可达;虽为具身领域高被引作者(OpenAlex 可查),但无可达主页证据,"
+        },
+        {
+          "name": "Shuran Song",
+          "url": "https://www.shuran.cc/",
+          "reason": "无法验证:多个主页变体(www.shuran.cc、shuransong.github.io、shuruansong.github.io 等)在本环境全部 DNS 失败/超时;Skild.ai 官网可达但非个人主页。无可达个人主页证据,暂不"
+        }
+      ],
+      "anomalies": [
+        "web_search/web_fetch 不可用(缺 key):全程用 curl 直连 OpenAlex/arXiv/GitHub/官网替代;HuggingFace 被阻断未使用",
+        "OpenAlex /authors?search 对多词检索(embodied AI / humanoid robots / robot learning / vision language action)返回 0~1 条,无法用作'领域高引作者'主渠道;改用人名精确检索核验 cited_by_count,作者身份以 arXiv/GitHub/主页/机构页交叉验证",
+        "OpenAlex /works 的 publication_date 区间 filter 语法被 API edge 拒绝,正确参数为 from_publication_date/to_publication_date,已修正",
+        "x.com / twitter.com 直连全部连接被重置(403 级):所有 X 账号仅凭本人主页直接跳转的链接记录,未实测账号页可达性,判 WARN 不判不存在",
+        "Google Scholar 直连超时;Scholar 链接一律从本人主页/Stanford Profiles 跳转提取,不凭搜索猜测",
+        "部分域名本环境 DNS/网络失败:ai.stanford.edu(连接拒绝)、www.cs.stanford.edu(~chelseaf 403)、tonyzhaozh.github.io(超时)、yukezhu.com、www.shuran.cc、cslab.cmu.edu、www.cs.washington.edu 等——按规范不判资源不存在,涉及人物改用可达机构/官方页或拒收",
+        "iagnemma.com 为停泊出售域名非本人主页;karlhausman.com 为同名钢琴家——两者已否决,未混入 Karol Hausman 条目",
+        "ALOHA 论文(2304.13705)作者 arXiv 实测仅 4 人:Tony Z. Zhao, Vikash Kumar, Sergey Levine, Chelsea Finn;Abbeel 条目未主张 ALOHA 合著身份(仅保留 MAML/TRPO 与创业节点)"
+      ],
+      "counts": {
+        "target": 4,
+        "found": 9,
+        "selected": 5,
+        "rejected": 4
+      }
+    },
+    {
+      "section_id": 4,
+      "status": "ok",
+      "queries": [
+        "EN: embodied AI news / robotics industry / humanoid robot news / robot learning newsletter(Planner 给定关键词)",
+        "ZH: 具身智能 资讯 / 机器人 行业 / 人形机器人 新闻 / 机器人 融资(Planner 给定关键词)",
+        "候选站点直探:robohub.org, spectrum.ieee.org/topic/robotics, leaderobot.com, qbitai.com/tag/机器人, techcrunch.com/category/robotics, theregreport.com, therobotreport.com, robot.sina.com.cn"
+      ],
+      "sources_used": [
+        "curl_direct(首页/topic 栏/tag 栏/文章页)",
+        "rss_feed(RoboHub /feed/、Spectrum /feeds/topic/robotics.rss、QbitAI /feed)",
+        "portal_page(Leaderobot /news 栏目页)"
+      ],
+      "selected": [
+        {
+          "name": "RoboHub",
+          "url": "https://robohub.org/",
+          "reason": "英文机器人垂直媒体,垂直度高、学界-产业联动强,近期内容密集覆盖人形机器人、操作、机器人学习等具身智能核心方向,适合作为英文第一路长期追踪源。"
+        },
+        {
+          "name": "IEEE Spectrum: Robotics",
+          "url": "https://spectrum.ieee.org/topic/robotics",
+          "reason": "权威综合科技媒体的官方机器人 topic 栏(补充位),长文质量与技术评估视角与纯垂直媒体互补,对具身智能产业链(大厂/头部创业公司)报道持续。"
+        },
+        {
+          "name": "机器人大讲堂 (Leaderobot)",
+          "url": "https://www.leaderobot.com/",
+          "reason": "中文垂直源一等公民:官网栏目页可直连(替代无法直连的公众号),对中国人形机器人/具身智能产业(融资、应用、供应链)更新密集,是中文第一路的主要垂直资讯源。"
+        },
+        {
+          "name": "量子位 QbitAI(机器人 tag 页)",
+          "url": "https://www.qbitai.com/tag/机器人",
+          "reason": "中文具身智能报道密度最高的头部科技媒体之一,tag 页可直连且文章日期标注规范;作为中文综合媒体视角补充,与 Leaderobot 的垂直产业视角互补。"
+        }
+      ],
+      "rejected": [
+        {
+          "name": "The Robot Report (theregreport.com)",
+          "url": "https://theregreport.com/",
+          "reason": "未验证:https/http/www 及 robots.txt 全部 curl 超时失败(000),无法确认站点可达与内容,按规则不判『平台不存在』但本轮不收;记 anomaly WARN。"
+        },
+        {
+          "name": "therobotreport.com",
+          "url": "https://www.therobotreport.com/",
+          "reason": "未验证:首页与 /feed 均返回 403(反爬),无法核验内容质量与可达性,按规则不判『平台不存在』但本轮不收;记 anomaly WARN。"
+        },
+        {
+          "name": "TechCrunch: Robotics",
+          "url": "https://techcrunch.com/category/robotics/",
+          "reason": "可验证(首页与 RSS 均 200)但为综合科技媒体的创业/融资快讯切面,对具身智能研发侧(操作/模仿学习/VLA/仿真)垂直度低,且综合媒体视角已由 IEEE Spectrum 覆盖,按宁缺毋滥不入选。"
+        },
+        {
+          "name": "新浪机器人频道 (robot.sina.com.cn)",
+          "url": "https://robot.sina.com.cn/",
+          "reason": "curl 不可达(000),无法验证,不收。"
+        }
+      ],
+      "anomalies": [
+        "WEB_TOOL_UNAVAILABLE: web_search/web_fetch 不可用(缺 api key),按环境事实全程改用 curl 直连替代,未使用任何搜索类通道。",
+        "UNREACHABLE: theregreport.com 全部形态(https/http/www/robots.txt)curl 超时(000),记 WARN,不判平台不存在。",
+        "HTTP_403: www.therobotreport.com 首页与 /feed 返回 403(反爬),记 WARN,不判平台不存在。",
+        "UNREACHABLE: robot.sina.com.cn curl 000 不可达,未验证。",
+        "REDIRECT_SPOOL: spectrum.ieee.org 首两次请求出现 301/000,更换 UA 后 topic 页 200;其 /topic/robotics/feed 实为 RebelMouse topic 页(HTML 伪装路径),真实 RSS 为 /feeds/topic/robotics.rss(已由 topic 页 <link rel=alternate> 确认并实测 200+XML)。",
+        "LIMITATION: 中文公众号(mp.weixin.qq.com)不可直连,中文垂直源以官网栏目页替代(Leaderobot 官网、量子位官网 tag 页),已在 intro/access 标注。"
+      ],
+      "counts": {
+        "target": 4,
+        "found": 8,
+        "selected": 4,
+        "rejected": 4
+      }
+    },
+    {
+      "section_id": 5,
+      "status": "ok",
+      "queries": [
+        "github api /repos/{5 个入选仓库} (repo 详情:stars/pushed_at/license)",
+        "github api /repos/{owner}/{repo}/contributors?per_page=5 (×5 入选仓库,维护者证据)",
+        "github api /orgs/NVIDIA/repos?sort=pushed&per_page=100、/orgs/huggingface/repos?sort=pushed&per_page=100",
+        "github api /users/open-x-embodiment、/orgs/open-x-embodiment (OXE 核实,均不能成立)",
+        "github html 探针: github.com/{Physical-Intelligence, NVIDIA, ARISE-Initiative, huggingface, open-x-embodiment, Physical-Intelligence/openpi, openvla/openvla}(200/404/000)",
+        "gitlab api /api/v4/projects?search=robot%20learning (200, 无命中代表性)",
+        "codeberg api /api/v1/repos?search=robot+learning (404)",
+        "web_search/web_fetch: 本环境不可用(缺 key),未执行;全部以 curl 替代"
+      ],
+      "sources_used": [
+        "github_api (core: repos/users/orgs/contributors,共 25 次)",
+        "github_html (探针,不计 API 配额)",
+        "gitlab_api (可达,200)",
+        "codeberg_api (404 不可用)",
+        "web_search (不可用,缺 key)",
+        "web_fetch (不可用,缺 key)",
+        "huggingface (被环境阻断,未用)"
+      ],
+      "selected": [
+        {
+          "name": "Physical-Intelligence (GitHub Organization)",
+          "url": "https://github.com/Physical-Intelligence",
+          "reason": "头部实验室 org:其 openpi 是模仿学习/VLA 细分方向被论文与社区高频复用的开放基线,完全落在「机器人学习可直接使用或常被复用」的领域边界内。"
+        },
+        {
+          "name": "NVIDIA (GitHub Organization,机器人/具身相关仓库)",
+          "url": "https://github.com/NVIDIA",
+          "reason": "工业侧具身开放生态枢纽:人形机器人 + 基础模型权重开放,覆盖本域 6 个细分方向中至少 4 个(人形、操作、基础模型、仿真正交)。"
+        },
+        {
+          "name": "ARISE Initiative (GitHub Organization)",
+          "url": "https://github.com/ARISE-Initiative",
+          "reason": "仿真 Sim2Real + 操作细分方向的学术枢纽:大量机器人学习实验以 robosuite 为环境底座,符合「常被复用」标准。"
+        },
+        {
+          "name": "LeRobot (huggingface/lerobot)",
+          "url": "https://github.com/huggingface/lerobot",
+          "reason": "本领域 star 最高、使用面最广的具身学习开源框架,横跨 6 个细分方向中至少 3 个,是板块 5「代表性项目」的锚点之一。"
+        },
+        {
+          "name": "openpi (Physical-Intelligence/openpi)",
+          "url": "https://github.com/Physical-Intelligence/openpi",
+          "reason": "模仿学习与 VLA 细分方向的开放基线:论文与社区常以其为对比或微调起点,且权重+代码+数据管线全开放,复用价值高。"
+        },
+        {
+          "name": "NVIDIA Isaac GR00T (NVIDIA/Isaac-GR00T)",
+          "url": "https://github.com/NVIDIA/Isaac-GR00T",
+          "reason": "人形机器人 + 开放基础模型权重的双重代表,工业侧具身开放生态的枢纽项目之一,覆盖人形/基础模型/操作三个细分方向。"
+        },
+        {
+          "name": "robosuite (ARISE-Initiative/robosuite)",
+          "url": "https://github.com/ARISE-Initiative/robosuite",
+          "reason": "仿真 Sim2Real + 操作细分方向被复用度最高的开源仿真框架之一,代表「常被复用的仿真环境」类资源。"
+        },
+        {
+          "name": "OpenVLA (openvla/openvla)",
+          "url": "https://github.com/openvla/openvla",
+          "reason": "VLA 方向的学术代表,引用与复现价值高(经典基线豁免近期时间窗);但近期无活跃开发,追踪价值低于前四个项目,已如实标注停滞状态。"
+        }
+      ],
+      "rejected": [
+        {
+          "name": "open-x-embodiment (GitHub org/user)",
+          "url": "https://github.com/open-x-embodiment",
+          "reason": "任务书点名候选(Open X-Embodiment 联盟)。org API 404;user API 200 但 public_repos=0,推断其主要资产为 HuggingFace 上的 OXE 数据集(本环境 HF 被阻断,无法核验)"
+        },
+        {
+          "name": "droid/droid",
+          "url": "https://github.com/droid/droid",
+          "reason": "未验证:HTML 探针 000(网络超时)。按 §9 不得判资源不存在,但预算/时间内未能复核,不收录。"
+        },
+        {
+          "name": "google/open_x_embodiment",
+          "url": "https://github.com/google/open_x_embodiment",
+          "reason": "404:该路径不存在(私有或已迁移),无法在此环境确认 OXE 官方代码仓库归属;未找到替代正确路径(搜索端点配额保留未用)。"
+        },
+        {
+          "name": "robomimic (路径 haosulab/robomimic)",
+          "url": "https://github.com/haosulab/robomimic",
+          "reason": "未验证:候选路径 404,正确归属 org 未能在 25 次 GitHub API 预算内确认(GitHub 搜索端点未启用以避免与 core 配额竞争);代表性虽高,按「不写假数/不凭猜测」原则不收录。"
+        },
+        {
+          "name": "GitLab 通用搜索命中(robot learning)",
+          "url": "https://gitlab.com/api/v4/projects?search=robot%20learning",
+          "reason": "不相关/无代表性:API 200 但前 10 命中最高 1⭐,多为个人项目/fork,无具身学习垂直代表性仓库(GitLab 非本领域主生态)。"
+        },
+        {
+          "name": "Codeberg",
+          "url": "https://codeberg.org/api/v1/repos",
+          "reason": "渠道不可用:API 404(搜索端点不存在),无法检索;记 anomaly。"
+        },
+        {
+          "name": "huggingface/transformers、NVIDIA/TensorRT-LLM 等高 star 非垂直仓库",
+          "url": "https://github.com/huggingface/transformers",
+          "reason": "非垂直:纯通用 LLM/推理框架,不符合「机器人/具身学习可直接使用」边界(排除纯通用 CV/LLM 库规则);虽在 org 仓库列表中出现,不收录。"
+        }
+      ],
+      "anomalies": [
+        "web_search/web_fetch 本运行不可用(缺 key):已按任务书用 curl 直连替代,非资源不存在;双语双路检索退化为单路(GitHub 生态本身英文为主,中文开源源客观稀缺,如 HuggingFace 上的中文数据集被阻断无法核验)",
+        "HuggingFace 在本环境被阻断:OXE 联盟数据集/部分模型权重宿主(如 openpi/GR00T 权重实际托管于 HF)无法直接核验,相关论断仅以 GitHub 仓库 API 为证",
+        "Codeberg API 404(https://codeberg.org/api/v1/repos 搜索端点 404 page not found),该渠道视为不可用",
+        "GitHub 首轮 6 个候选路径全部 404(owner/repo 拼写猜测错误),第二轮修正后 4/6 200;其中 open-x-embodiment 相关路径(org、open_x_embodiment、droid)始终未能核实,404 按规则不判资源不存在,改为 HTML 探针+user API 交叉确认",
+        "github.com/droid/droid HTML 探针 000(超时,网络抖动),未能在预算内复核,存在性未验证",
+        "GitHub REST 匿名配额:本轮共 25 次 API 调用(恰好=上限)——/repos 16 + /users 1 + /orgs 1 + /orgs/{org}/repos 2 + /repos/{owner}/{repo}/contributors 5,其中 0 次调用 search 端点(搜索类 10/min 未消耗),core 配额 60/h 消耗 25/60;全程 0 次 429,无假数;GitLab/Codeberg 调用另计(不计入 GitHub 配额)"
+      ],
+      "counts": {
+        "target": 8,
+        "found": 11,
+        "selected": 8,
+        "rejected": 7
+      }
+    },
+    {
+      "section_id": 6,
+      "status": "degraded",
+      "queries": [
+        "ICRA 2027 IEEE 官网 curl 2027.ieee-icra.org/about",
+        "CoRL 2026 官网 curl www.corl.org",
+        "RSS 2026 proceedings curl roboticsproceedings.org + roboticsconference.org/2026",
+        "IROS 官网 curl iros.org(停放)+ IEEE RAS events calendar",
+        "世界机器人大会 WRC 官网 curl worldrobotconference.com + news/3656 + news/3660",
+        "组织: IEEE RAS / Unitree / Figure / Boston Dynamics 官网 curl 逐一核验",
+        "中文机构域名 DNS 探测: hrichina.cn/hrchina.cn/nric.cn/cnri.cn/humanoid.cn 等(多不可达或无关)"
+      ],
+      "sources_used": [
+        "curl 直连官网(ICRA/CoRL/RSS/IROS/WRC/Unitree/Figure/BD/IEEE RAS)",
+        "curl 各官网 News 频道",
+        "getent hosts DNS 探测"
+      ],
+      "selected": [
+        {
+          "name": "IEEE Robotics and Automation Society (IEEE RAS)",
+          "url": "https://www.ieee-ras.org/",
+          "reason": "机器人领域最权威的学术-产业伞形组织,ICRA/IROS/CoRL 相关活动的官方入口,适合长期跟踪行业政策与会议日历。"
+        },
+        {
+          "name": "Unitree Robotics(宇树科技)",
+          "url": "https://www.unitree.com/",
+          "reason": "具身智能/人形机器人商业化的标杆中国企业,产品化与迭代速度快,官网新闻中心可直接跟踪。"
+        },
+        {
+          "name": "Figure (Figure AI)",
+          "url": "https://www.figure.ai/",
+          "reason": "人形机器人 + VLA + 数据采集三线推进,窗口内动态密集且全部来自官网一手来源,是产业追踪首选。"
+        },
+        {
+          "name": "Boston Dynamics",
+          "url": "https://bostondynamics.com/",
+          "reason": "工业机器人与通用人形双线代表企业,窗口内有人形训练中心与 CEO 变更两条高信号动态。"
+        },
+        {
+          "name": "ICRA 2027(IEEE International Conference on Robotics and Automation)",
+          "url": "https://2027.ieee-icra.org/",
+          "reason": "机器人领域第一梯队年会,投稿与参会覆盖操作/导航/VLA 全方向,必备跟踪。"
+        },
+        {
+          "name": "CoRL 2026(Conference on Robot Learning)",
+          "url": "https://www.corl.org/",
+          "reason": "与 VLA/模仿学习方向垂直度最高的顶会,官网更新频率极高(公告日历逐周更新)。"
+        },
+        {
+          "name": "Robotics: Science and Systems(RSS)",
+          "url": "https://roboticsconference.org/2026",
+          "reason": "系统级机器人方向顶会,与 ICRA/CoRL 互补;官网与 proceedings 页均可长期跟踪。"
+        },
+        {
+          "name": "IROS(IEEE/RSJ International Conference on Intelligent Robots and Systems)",
+          "url": "https://www.iros.org/",
+          "reason": "机器人两大旗舰年会之一,必须列入;本届官网暂不可用故日期标 TBA, 不编造。"
+        },
+        {
+          "name": "世界机器人大会(World Robot Conference, WRC)",
+          "url": "https://www.worldrobotconference.com/",
+          "reason": "中国具身智能产业最集中的年度展会/论坛,人形机器人企业集中展示(与 WRC/世界机器人博览会同体),国内视角必备。"
+        },
+        {
+          "name": "动态: Figure Helix 2.5 — Zero-Shot 30-Home Generalization",
+          "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+          "reason": "VLA 泛化能力是具身智能核心指标, 该进展具风向标意义。"
+        },
+        {
+          "name": "动态: Figure Index — 世界最大最多样物理机器人训练数据集",
+          "url": "https://www.figure.ai/news/introducing-index",
+          "reason": "数据是具身智能规模化关键瓶颈, Figure 的自采管线具产业信号意义。"
+        },
+        {
+          "name": "动态: Unitree H2 Plus — NVIDIA Isaac GR00T 科研参考人形机器人",
+          "url": "https://www.unitree.com/news/",
+          "reason": "人形机器人商业化 + 生态合作代表动作, 窗口内中国头部企业重要产品发布。"
+        },
+        {
+          "name": "动态: Boston Dynamics 开通 Robotics Metaplant 应用中心(通用人形制造任务训练)",
+          "url": "https://bostondynamics.com/news",
+          "reason": "老牌机器人巨头的人形转型动作, 对'人形机器人'与'操作'方向具风向标意义。"
+        },
+        {
+          "name": "动态: 2026 世界机器人大会(WRC)在京举行并闭幕",
+          "url": "https://www.worldrobotconference.com/news/3656.html",
+          "reason": "中国具身智能产业年度核心事件, 官方一手来源, 窗口内重要展会动态。"
+        }
+      ],
+      "rejected": [
+        {
+          "name": "hrichina.com / hrchina.com('HRIC'猜测域名)",
+          "url": "https://www.hrichina.com/",
+          "reason": "无法验证: hrichina.com 返回二进制乱码(gzip 未解压), hrchina.com 实为猎头公司(中国职业猎头), 均非具身智能机构, 淘汰。"
+        },
+        {
+          "name": "nric.cn / cnri.org / cnri.cn / www.nric.org.cn('国家机器人创新中心'猜测域名)",
+          "url": "https://www.nric.cn/",
+          "reason": "无法验证: nric.cn 连接超时, cnri.org 为美国 CNRI(国家新能源交通实验室), cnri.cn 为无关中文站, www.nric.org.cn 无解析; 未能确认官方域名, 不收录。"
+        },
+        {
+          "name": "humanoid.cn",
+          "url": "http://humanoid.cn/",
+          "reason": "无法验证: 返回域名停放页(Atom 'Just a moment'), 非真实机构站, 淘汰。"
+        },
+        {
+          "name": "irchc / 北京人形机器人创新中心(具体域名未能确认)",
+          "url": null,
+          "reason": "无法验证: 多个候选域名(hrbeijing.com 实为停放/违规内容站, bhrx.com 返回 404)均无法确认官方网站, 不收录, 在 audit.limits 说明。"
+        },
+        {
+          "name": "Figure Series C 融资($39B 估值)",
+          "url": "https://www.figure.ai/news",
+          "reason": "超出时间窗: Figure 的 $1B Series C / $39B 估值公告日期为 2025-09-16, 早于 2026-04-30 窗口起点, 不作为'近期动态'收录(仅在公司定位中可参考)。"
+        }
+      ],
+      "anomalies": [
+        "web_search / web_fetch 不可用(缺 key), 全程以 curl 直连替代, 搜索覆盖受限(记 anomaly)。",
+        "IROS 官网 iros.org 当前解析到停放/默认 CPanel 页, 无法核验 IROS 下一届日期, 标 WARN 不判不存在。",
+        "IEEE RAS 官网复测出现 403(反爬/限速), 首页首次 200 成功。",
+        "nric.cn 连接超时, cnri.cn/cnri.org/humanoid.cn/hrbeijing.com 等中文机构候选域名无法确认, 中国国家级/省级机器人创新中心未能收录(不凑数)。",
+        "HuggingFace 被阻断(未使用)。",
+        "unitree.com/news/40 直链返回空页(JS 渲染), H2 Plus 改用 News Center 列表为可核验来源。"
+      ],
+      "counts": {
+        "target": 12,
+        "found": 17,
+        "selected": 13,
+        "rejected": 5
+      }
+    }
+  ],
+  "self_check": {
+    "links": {
+      "total": 134,
+      "PASS": 125,
+      "WARN": 9,
+      "FAIL": 0,
+      "recheck_protocol": "check_links.py 8 并发首查 → 非 PASS 项串行 1s 间隔重查(bash-254),两查均非 PASS 保留 WARN/FAIL 标注"
+    },
+    "papers": {
+      "checked": 28,
+      "pass": 24,
+      "warn": 3,
+      "fail": 0,
+      "protocol": "check_papers.py(OpenAlex filter=title.search)全量核验;0 命中标题做清洗后缀/DOI/arXiv ID 定向复核(见 OVERRIDES)"
+    },
+    "actions": [
+      "w2: maniskill.readthedocs.io/en/latest/changes.html 404 → 替换为 /en/latest/ 文档首页",
+      "w6.entries[12](bd metaplant 动态): 原文详情页 404 → 来源降级为 bostondynamics.com/news 栏目页,note 标注",
+      "w3: 三处 authors 数组裸省略号 ... → 合法 JSON '等' 截断标记(worker 后重写文件时已自行修复,聚合前复核通过)"
+    ]
+  }
+}

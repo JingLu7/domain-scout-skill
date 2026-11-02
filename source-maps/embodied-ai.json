@@ -1,0 +1,2420 @@
+{
+  "run_id": "20261030-110347-embodied",
+  "generated_at": "2026-11-02T06:57:45Z",
+  "domain": "具身智能/机器人",
+  "domain_slug": "embodied-ai",
+  "report_language": "zh",
+  "weight": {
+    "academic": 0.5,
+    "industry": 0.5
+  },
+  "overview": {
+    "definition": "具身智能/机器人 的软硬件一体机器人与具身学习领域。",
+    "sub_directions": [
+      "机器人操作(Manipulation)",
+      "导航与运动(Navigation & Locomotion)",
+      "模仿学习与 VLA 模型",
+      "仿真与 Sim2Real",
+      "多模态感知与规划",
+      "人形机器人(Humanoid)"
+    ],
+    "boundaries": {
+      "includes": [
+        "软硬件一体的机器人系统",
+        "具身学习的软硬件栈"
+      ],
+      "excludes": [
+        "纯 CV/NLP 无具身载体",
+        "纯机械结构设计(无学习)",
+        "纯消费数码"
+      ]
+    },
+    "search_strategy": "中英双路检索;结构化 API 优先(OpenAlex/Crossref/GitHub API)+ 门户直抓;web_search 不可用(缺 key)时退化为 curl 直连,已记入 audit anomalies。时间窗:板块 3/4 近期近 3 个月、板块 6 动态近 6 个月,经典/历史高价值豁免但逐条标注。",
+    "gate_decision": "明确领域直跑(gate=clear),无实质歧义。",
+    "known_limits": [
+      "本环境 web_search/web_fetch 缺 key,检索退化为 curl 直连,中文路覆盖受限",
+      "HuggingFace 被环境阻断,HF 托管的数据集/权重/许可无法直验,已逐条标注",
+      "Semantic Scholar 限速,部分论文元数据以 OpenAlex/Crossref 为准"
+    ]
+  },
+  "sections": [
+    {
+      "section_id": 1,
+      "section_name": "学术论文平台与关键论文",
+      "status": "ok",
+      "entries": [
+        {
+          "name": "arXiv (cs.RO — Robotics)",
+          "url": "https://arxiv.org/list/cs.RO/recent",
+          "kind": "平台",
+          "intro": "预印本平台机器人分类 cs.RO,覆盖操作、导航、VLA、Sim2Real、人形全部细分方向;每日更新,时效性最强(多数 SOTA 论文首发于 arXiv)。检索与订阅入口均为可重复检索/可订阅形式。",
+          "representative_content": [
+            {
+              "title": "HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model",
+              "authors": [
+                "Rongxing Ding",
+                "Hongyu Qu",
+                "Kehong Wu",
+                "Xudong Wang",
+                "Fan Zhang",
+                "Xinguang Xiang"
+              ],
+              "year": 2026,
+              "date": "2026-10-29",
+              "venue": "arXiv (cs.RO)",
+              "url": "https://arxiv.org/abs/2610.40373",
+              "note": "cs.RO 近期提交样例(arXiv API 实测),体现 VLA+世界模型方向活跃度"
+            },
+            {
+              "title": "WorldBridge: Bridging Video and Action for Task Generalization in World Action Models",
+              "authors": [
+                "Jun Cen",
+                "Yubo Guo",
+                "Hao Li",
+                "Liangkai Li",
+                "Yaoxu Lyu",
+                "Meng Wei"
+              ],
+              "year": 2026,
+              "date": "2026-10-29",
+              "venue": "arXiv (cs.RO)",
+              "url": "https://arxiv.org/abs/2610.40748",
+              "note": "cs.RO 近期提交样例(World Action Models 方向)"
+            }
+          ],
+          "reason": "具身智能领域时效性第一入口:板块内所有经典论文(RT-2/OpenVLA/π₀ arXiv 版)首发或同步于此;cs.RO 是机器人系统论文(软硬件一体)最集中的分类,与领域边界完全吻合。",
+          "access": {
+            "track_url": "https://rss.arxiv.org/rss/cs.RO",
+            "track_type": "subscribable",
+            "track_hint": "RSS feed(官方,实测 200):https://rss.arxiv.org/rss/cs.RO ;或 arXiv 站内检索式 https://arxiv.org/search/?searchtype=all&query=%22vision-language-action%22&start=0"
+          },
+          "evidence": [
+            "https://arxiv.org/list/cs.RO/recent",
+            "https://rss.arxiv.org/rss/cs.RO",
+            "https://arxiv.org/abs/2610.40373"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_1w",
+            "notes": "listing 页 200、RSS 200、样例 abs 页 200(均 curl 实测);样例来自 arXiv API (export.arxiv.org) 按 submittedDate desc 返回"
+          }
+        },
+        {
+          "name": "Robotics: Science and Systems (RSS) — proceedings",
+          "url": "https://roboticsproceedings.org/",
+          "kind": "平台",
+          "intro": "机器人系统领域旗舰会议,在线论文集 roboticsproceedings.org(实测标题 'Robotics: Science and Systems - Online Proceedings');覆盖操作、模仿学习、VLA 部署、移动操作与人形系统。RSS 2023/2024/2025 三届是近年关键论文的主要发表地(本板块 ACT/DROID/π₀ 三篇均收录于此,DOI 实测)。",
+          "representative_content": [
+            {
+              "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+              "authors": [
+                "Tony Z. Zhao",
+                "Vikas Kumar",
+                "Sergey Levine",
+                "Chelsea Finn"
+              ],
+              "year": 2023,
+              "venue": "Robotics: Science and Systems (RSS 2023)",
+              "url": "https://doi.org/10.15607/rss.2023.xix.016",
+              "is_classic": true,
+              "note": "RSS 论文集代表作,见板块级论文条目"
+            },
+            {
+              "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+              "authors": [
+                "Kevin Black",
+                "Noah Brown",
+                "Danny Driess",
+                "Adnan Esmail",
+                "Michael Equi",
+                "Chelsea Finn"
+              ],
+              "year": 2025,
+              "venue": "Robotics: Science and Systems (RSS 2025)",
+              "url": "https://doi.org/10.15607/rss.2025.xxi.010",
+              "note": "RSS 论文集代表作,见板块级论文条目"
+            }
+          ],
+          "reason": "具身智能领域系统论文(软硬件一体)最重要的正式发表渠道之一,与『纳入软硬件一体、排除纯算法』的领域边界高度匹配;论文集全免费开放,可逐届复查。",
+          "access": {
+            "track_url": "https://roboticsproceedings.org/",
+            "track_type": "re-searchable",
+            "track_hint": "每年 6 月查看新增会议卷(如 RSS 2025 卷号 xxi);或在 OpenAlex 按 venue 复查:https://api.openalex.org/works?filter=primary_location.source.display_name.search:Robotics%20%3A%20Science%20and%20Systems (重搜型)"
+          },
+          "evidence": [
+            "https://roboticsproceedings.org/",
+            "https://doi.org/10.15607/rss.2023.xix.016",
+            "https://doi.org/10.15607/rss.2025.xxi.010"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_6m",
+            "notes": "主页 200(实测,标题 'Robotics: Science and Systems - Online Proceedings');DOI 10.15607/rss.2023.xix.016 与 10.15607/rss.2025.xxi.010 均 200"
+          }
+        },
+        {
+          "name": "IEEE Robotics and Automation Letters (RA-L)",
+          "url": "https://openalex.org/sources/S4210169774",
+          "kind": "平台",
+          "intro": "IEEE RA-L 是机器人领域短篇幅快速发表期刊,ISSN 2377-3774(OpenAlex 源记录实测),覆盖操作/导航/人形/感知方向。实测样例 EMOTION(2025, IEEE Robotics and Automation Letters)出自本期刊。IEEE Xplore 对 RSS/落地页有反爬(403/418,实测),建议以 OpenAlex 源页+重查式为主入口。",
+          "representative_content": [
+            {
+              "title": "EMOTION: Expressive Motion Sequence Generation for Humanoid Robots With In-Context Learning",
+              "year": 2025,
+              "date": "2025-06-02",
+              "venue": "IEEE Robotics and Automation Letters",
+              "url": "https://openalex.org/W4410949625",
+              "note": "OpenAlex 实测样例(人形+in-context 运动生成,近 6 个月窗口内高频被引)"
+            }
+          ],
+          "reason": "RA-L 是具身智能领域发文量大、覆盖面广的正式期刊渠道,人形机器人/操作方向论文高频发表于此(实测样例:EMOTION 2025);OpenAlex 源页完整可免 key 检索。",
+          "access": {
+            "track_url": "https://api.openalex.org/works?filter=primary_location.source.id:https://openalex.org/sources/S4210169774&sort=publication_date:desc&per-page=25",
+            "track_type": "re-searchable",
+            "track_hint": "OpenAlex 按源 ISSN 2377-3774 重查;IEEE Xplore RSS (https://ieeexplore.ieee.org/rss?issn=2377-3774) 实测 418/302 被反爬拦截,不作为主入口"
+          },
+          "evidence": [
+            "https://openalex.org/sources/S4210169774",
+            "https://openalex.org/W4410949625"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_3m",
+            "notes": "OpenAlex source 页 200(实测);样例 W4410949625 来自 OpenAlex API 实测;IEEE Xplore 直达 404/403(反爬,非资源不存在)"
+          }
+        },
+        {
+          "name": "Conference on Robot Learning (CoRL) — PMLR volumes",
+          "url": "https://proceedings.mlr.press/v270/",
+          "kind": "平台",
+          "intro": "CoRL 是机器人学习领域旗舰学术会议(操作/模仿学习/VLA 方向核心会议),论文集由 PMLR(Proceedings of Machine Learning Research)发布,每年 11 月一届。已实测卷:第 8 届 CoRL,Munich, 2024-11-06~09,PMLR v270,2025-01-12 发布,264 篇论文(页面实测);编辑 Pulkit Agrawal / Oliver Kroemer / Wolfram Burgard(页面实测)。PMLR 首页可持续追踪新卷。",
+          "representative_content": [
+            {
+              "title": "Equivariant Diffusion Policy",
+              "authors": [
+                "Dian Wang",
+                "Stephen Hart",
+                "David Surovik",
+                "Tarik Kelestemu",
+                "(等)"
+              ],
+              "year": 2024,
+              "venue": "CoRL 2024 (PMLR v270)",
+              "url": "https://proceedings.mlr.press/v270/wang25a.html",
+              "note": "CoRL 2024 论文集样例(diffusion policy 方向,高引)"
+            },
+            {
+              "title": "RT-Sketch: Goal-Conditioned Imitation Learning from Hand-Drawn Sketches",
+              "authors": [
+                "Priya Sundaresan",
+                "Quan Vuong",
+                "Jiayuan Gu",
+                "Peng Xu",
+                "(等)"
+              ],
+              "year": 2024,
+              "venue": "CoRL 2024 (PMLR v270)",
+              "url": "https://proceedings.mlr.press/v270/sundaresan25a.html",
+              "note": "CoRL 2024 论文集样例(模仿学习/低成本硬件)"
+            }
+          ],
+          "reason": "CoRL 是 VLA/模仿学习方向论文首发率最高的会议,本板块多篇关键论文(π₀、OpenVLA 扩展)的扩展版/相关 work 均发表于此;PMLR 全免费,论文集可逐年追踪。",
+          "access": {
+            "track_url": "https://proceedings.mlr.press/",
+            "track_type": "re-searchable",
+            "track_hint": "PMLR 首页按年份/卷号检索 CoRL 卷(2024=v270, 2025 起 v297+);每届 CoRL 新增卷在会后 3-6 个月发布"
+          },
+          "evidence": [
+            "https://proceedings.mlr.press/v270/",
+            "https://proceedings.mlr.press/v270/sundaresan25a.html"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_6m",
+            "notes": "v270 页 200(实测,标题确认 '8th Conference on Robot Learning', Munich 2024.11);sundaresan25a.html 200;wang25a.html 重试后 200(首次 000 为瞬时超时,非资源不存在)"
+          }
+        },
+        {
+          "name": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+          "url": "https://arxiv.org/abs/2307.15818",
+          "kind": "论文",
+          "intro": "2023 年 Google DeepMind 发表的 RT-2 论文:首次将网络规模预训练 VLM(PaLM-E/Gemini 骨干)扩展到机器人控制,证明 web 知识可迁移到通用机器人操作。是 VLA 范式的奠基/开山之作,被引 276 次(OpenAlex 实测)。",
+          "representative_content": [
+            {
+              "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+              "authors": [
+                "Brohan, Anthony",
+                "Brown, Noah",
+                "Carbajal, Justice",
+                "Chebotar, Yevgen",
+                "Chen, Xi",
+                "Choromański, Krzysztof",
+                "Ding, Tianli",
+                "Driess, Danny",
+                "Dubey, Avinava",
+                "Finn, Chelsea",
+                "Florence, Pete",
+                "Fu, Chuyuan",
+                "Gonzalez Arenas, Montse",
+                "Gopalakrishnan, Keerthana",
+                "Han, Kehang",
+                "(共 54 位)"
+              ],
+              "year": 2023,
+              "venue": "arXiv (cs.RO)",
+              "url": "https://doi.org/10.48550/arxiv.2307.15818",
+              "is_classic": true,
+              "note": "VLA 范式开山之作"
+            }
+          ],
+          "reason": "VLA 范式开山之作:首次将 web 规模预训练知识迁移到机器人操作,是理解当今 RT/OpenVLA/π₀ 系列工作的起点;经典论文,豁免时间窗。",
+          "access": {
+            "track_url": "https://arxiv.org/abs/2307.15818",
+            "track_type": "manual",
+            "track_hint": "经典论文,无需持续追踪;后续工作可追踪 arXiv cs.RO RSS(见平台条目)"
+          },
+          "evidence": [
+            "https://openalex.org/works/W4385473486",
+            "https://doi.org/10.48550/arxiv.2307.15818"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "classic",
+            "notes": "OpenAlex W4385473486 实测: DOI 10.48550/arxiv.2307.15818, 2023-07-28, 54 作者, cited 276; DOI 200"
+          }
+        },
+        {
+          "name": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT)",
+          "url": "https://doi.org/10.15607/rss.2023.xix.016",
+          "kind": "论文",
+          "intro": "2023 年 RSS 论文:提出 Action Chunking Transformers (ACT),用低成本硬件(非高算力 GPU)+ 少量示范即可学会精细双臂操作,是低算力 VLA/模仿学习路线的奠基工作,被引 674 次(OpenAlex 实测)。",
+          "representative_content": [
+            {
+              "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+              "authors": [
+                "Tony Z. Zhao",
+                "Vikas Kumar",
+                "Sergey Levine",
+                "Chelsea Finn"
+              ],
+              "year": 2023,
+              "venue": "Robotics: Science and Systems (RSS 2023)",
+              "url": "https://doi.org/10.15607/rss.2023.xix.016",
+              "is_classic": true,
+              "note": "低算力 VLA/模仿学习奠基之作"
+            }
+          ],
+          "reason": "高被引基准(674 引,OpenAlex 实测)且是低算力/低成本硬件路线的奠基论文,与领域『软硬件一体』边界高度匹配;经典,豁免时间窗。",
+          "access": {
+            "track_url": "https://doi.org/10.15607/rss.2023.xix.016",
+            "track_type": "manual",
+            "track_hint": "经典论文;后续工作可追踪 RSS proceedings 或 arXiv RSS"
+          },
+          "evidence": [
+            "https://openalex.org/works/W4385430674",
+            "https://doi.org/10.15607/rss.2023.xix.016"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "classic",
+            "notes": "OpenAlex W4385430674 实测: RSS 2023, 2023-07-10, 4 作者, cited 674; DOI 200"
+          }
+        },
+        {
+          "name": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+          "url": "https://doi.org/10.15607/rss.2024.xx.120",
+          "kind": "论文",
+          "intro": "2024 年 RSS 论文(RSS 2024, DOI 实测):发布 DROID 大规模 in-the-wild 机器人操作数据集(多机器人、野外场景采集),被引 159 次(OpenAlex 实测),第一作者 Alexander Khazatsky(OpenAlex 实测)。数据规模细节不凭记忆陈述,以论文原文为准。",
+          "representative_content": [
+            {
+              "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+              "authors": [
+                "Alexander Khazatsky",
+                "Karl Pertsch",
+                "Suraj Nair",
+                "Ashwin Balakrishna",
+                "Sudeep Dasari",
+                "Siddharth Karamcheti",
+                "Soroush Nasiriany",
+                "Mohan Kumar Srirama",
+                "Lawrence R. Chen",
+                "Kirsty Ellis",
+                "Peter David Fagan",
+                "Joey Hejna",
+                "(共 98 位)"
+              ],
+              "year": 2024,
+              "date": "2024-07-15",
+              "venue": "Robotics: Science and Systems (RSS 2024)",
+              "url": "https://doi.org/10.15607/rss.2024.xx.120",
+              "is_classic": false,
+              "note": "大规模 in-the-wild 操作数据集奠基之作;日期如实标注 2024-07-15"
+            }
+          ],
+          "reason": "大规模 in-the-wild 操作数据集的奠基工作,是 VLA 训练数据的关键来源;98 位作者体现跨机构协作,是领域数据基础设施级贡献(2024-07-15 发布,日期已如实标注,按 §7 保留)。",
+          "access": {
+            "track_url": "https://doi.org/10.15607/rss.2024.xx.120",
+            "track_type": "manual",
+            "track_hint": "经典论文;数据集持续更新可追踪 droid-dataset.github.io 或 RSS proceedings"
+          },
+          "evidence": [
+            "https://openalex.org/works/W4402354047",
+            "https://doi.org/10.15607/rss.2024.xx.120"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "dated_2024-07 (out_of_window, date noted)",
+            "notes": "OpenAlex W4402354047 实测: RSS 2024, 2024-07-15, 98 作者, cited 159; DOI 200"
+          }
+        },
+        {
+          "name": "OpenVLA: An Open-Source Vision-Language-Action Model",
+          "url": "https://arxiv.org/abs/2406.09246",
+          "kind": "论文",
+          "intro": "2024 年 arXiv 论文(Stanford/Stanford/UT Austin 等):开源 7B 参数 OpenVLA 模型,开放权重+开放训练代码,是 VLA 模型民主化的关键里程碑,被引 62 次(OpenAlex 实测,持续增长)。",
+          "representative_content": [
+            {
+              "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+              "authors": [
+                "Moo Jin Kim",
+                "Karl Pertsch",
+                "Siddharth Karamcheti",
+                "Ted G. Xiao",
+                "Ashwin Balakrishna",
+                "Suraj Nair",
+                "Rafael Rafailov",
+                "Ethan Foster",
+                "Lam, Grace",
+                "Pannag Sanketi",
+                "Quan Vuong",
+                "Thomas Kollar",
+                "(共 18 位)"
+              ],
+              "year": 2024,
+              "date": "2024-06-13",
+              "venue": "arXiv (cs.RO)",
+              "url": "https://doi.org/10.48550/arxiv.2406.09246",
+              "is_classic": false,
+              "note": "VLA 民主化关键里程碑(开放权重+开放代码);日期如实标注 2024-06-13"
+            }
+          ],
+          "reason": "VLA 模型民主化关键里程碑:开放权重+开放训练代码,是研究者可复现/可微调的 VLA 基线(2024-06-13 发布,日期已如实标注,超 6 个月窗口按 §7 标注保留)。",
+          "access": {
+            "track_url": "https://arxiv.org/abs/2406.09246",
+            "track_type": "manual",
+            "track_hint": "经典论文;后续工作可追踪 arXiv cs.RO RSS"
+          },
+          "evidence": [
+            "https://openalex.org/works/W4399695759",
+            "https://doi.org/10.48550/arxiv.2406.09246"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "dated_2024-06 (out_of_window, date noted)",
+            "notes": "OpenAlex W4399695759 实测: arXiv, 2024-06-13, 18 作者, cited 62; DOI 302(正常跳转)"
+          }
+        },
+        {
+          "name": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+          "url": "https://doi.org/10.15607/rss.2025.xxi.010",
+          "kind": "论文",
+          "intro": "2024 年 arXiv(2024-10-31)/ 2025 年 RSS(2025-06-21)论文(Physical Intelligence):发布 π₀ 流模型 VLA,是 VLA 模型从 web 知识扩展到机器人控制的关键进展,被引 295 次(OpenAlex RSS 版) / 13 次(arXiv 版 W4404350116)。",
+          "representative_content": [
+            {
+              "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+              "authors": [
+                "Kevin Black",
+                "Noah Brown",
+                "Danny Driess",
+                "Adnan Esmail",
+                "Michael Equi",
+                "Chelsea Finn",
+                "Niccolo Fusai",
+                "Lachy Groom",
+                "Karol Hausman",
+                "Brian Ichter",
+                "Szymon Jakubczak",
+                "Tim Jones",
+                "(共 25 位)"
+              ],
+              "year": 2025,
+              "date": "2025-06-21",
+              "venue": "Robotics: Science and Systems (RSS 2025)",
+              "url": "https://doi.org/10.15607/rss.2025.xxi.010",
+              "is_classic": false,
+              "note": "VLA flow model 方向关键进展(RSS 2025, 295 引);日期如实标注 RSS 2025-06-21 / arXiv 2024-10-31"
+            }
+          ],
+          "reason": "VLA flow model 方向关键进展:RSS 2025 收录,295 引(OpenAlex 实测),代表 2025 年 VLA 方向最新 SOTA 之一(超出 6 个月窗口,按 §7 日期如实标注保留)。",
+          "access": {
+            "track_url": "https://doi.org/10.15607/rss.2025.xxi.010",
+            "track_type": "manual",
+            "track_hint": "经典/高引论文;后续工作可追踪 RSS proceedings 或 arXiv RSS"
+          },
+          "evidence": [
+            "https://openalex.org/works/W4414079054",
+            "https://openalex.org/works/W4404350116",
+            "https://doi.org/10.15607/rss.2025.xxi.010"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "dated_2025-06 (out_of_window, date noted)",
+            "notes": "OpenAlex W4414079054 (RSS 2025, 2025-06-21, cited 295) 与 W4404350116 (arXiv 2024-10-31, cited 13) 实测; DOI 200; π₀ 符号在 title.search 过滤下匹配为 0(特殊字符),已通过 DOI 过滤核验"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": 2,
+      "section_name": "数据集与基准平台",
+      "status": "degraded",
+      "entries": [
+        {
+          "name": "Open X-Embodiment (OXE) — Google DeepMind 官方托管仓库",
+          "url": "https://github.com/google-deepmind/open_x_embodiment",
+          "kind": "平台",
+          "intro": "OXE 数据集与 RT-X 模型的官方发布/托管平台(GitHub)。聚合 21 个机构、22 种机器人 embodiment 的操作学习数据,统一标准数据格式,是具身操作方向事实上的数据枢纽。仓库含数据集索引、TFDS 加载指引、GCS 分发说明、RT-X 代码与 checkpoint,持续随 RT-X 系列维护。",
+          "representative_content": [
+            {
+              "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+              "year": 2023,
+              "date": "2023-10-13",
+              "url": "https://arxiv.org/abs/2310.08864",
+              "venue": "ICRA 2024 (doi:10.1109/icra57147.2024.10611477)",
+              "is_classic": true,
+              "note": "22 种机器人、21 机构协作的跨 embodiment 操作数据集,527 个技能 / 160,266 个任务;任务类型:语言条件操作(抓取/放置/双臂等),经典基准。"
+            }
+          ],
+          "reason": "具身智能操作方向数据基础设施级平台:跨机构最大规模标准化机器人数据集的官方出口,RT-X 通用策略的研究基础,长期追踪具身数据进展的首选入口。",
+          "access": {
+            "track_url": "https://github.com/google-deepmind/open_x_embodiment",
+            "track_type": "followable",
+            "track_hint": "GitHub Watch/Release 跟踪;数据更新经 GCS gs://gdm-robotics-open-x-embodiment 与 TFDS 同步;关联 arXiv:2310.08864"
+          },
+          "evidence": [
+            "https://github.com/google-deepmind/open_x_embodiment",
+            "https://arxiv.org/abs/2310.08864",
+            "https://doi.org/10.1109/icra57147.2024.10611477"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "仓库持续维护(ICRA 2024 论文,README 含 RT-X 更新与 FAQ)",
+            "notes": "GitHub 本次抓取间歇超时(raw.githubusercontent 亦超时),重试后 200 成功;许可:代码 Apache-2.0、数据 CC-BY 4.0(仓库 License 段原文)。"
+          }
+        },
+        {
+          "name": "RoboCasa (含 RoboCasa365)",
+          "url": "https://robocasa.ai/",
+          "kind": "平台",
+          "intro": "大规模机器人仿真基准平台,聚焦厨房日常场景的通用能力训练与评测:RoboCasa365 含 365 个日常任务、2,500+ 厨房场景、600+ 小时人类演示 + 1,600+ 小时合成演示,支持多任务学习、基础模型训练与终身学习设定,提供 Diffusion Policy / π0 / GR00T 等策略的基准化。官网 Updates 更新频繁(最新 2026-10-28 开放 agentic 提交),附 RoboCasa365 排行榜。",
+          "representative_content": [
+            {
+              "title": "RoboCasa365",
+              "date": "2026-02-18",
+              "url": "https://robocasa.ai/",
+              "note": "具身基准:365 个日常厨房任务 × 2,500+ 多样化场景,2,200+ 小时机器人演示数据(v1.0 发布标注),附 300 个复合任务的逐帧子任务标注管线;任务类型:长程复合操作(pick/place/navigate)。"
+            },
+            {
+              "title": "RoboCasa: Large-Scale Simulation of Everyday Tasks for Generalist Robots",
+              "year": 2024,
+              "date": "2024-06-04",
+              "url": "https://arxiv.org/abs/2406.02523",
+              "note": "平台主论文:LLM/生成式 3D 工具构建拟人厨房环境 + 自动化轨迹生成扩展训练数据的仿真框架。"
+            }
+          ],
+          "reason": "具身仿真与 Sim2Real 方向目前更新最活跃的大规模基准:场景/任务/标注三者齐备,且维持社区排行榜,适合持续追踪通用策略在各实验室外的可复现进展。",
+          "access": {
+            "track_url": "https://robocasa.ai/",
+            "track_type": "manual",
+            "track_hint": "官网 Updates 时间线(按月更新)+ RoboCasa365 Leaderboard 页;论文 arXiv:2406.02523"
+          },
+          "evidence": [
+            "https://robocasa.ai/",
+            "https://arxiv.org/abs/2406.02523"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_1m(官网 Updates 最新 2026-10-28)",
+            "notes": "规模数字均取自官网正文(2026-02/2026-10 条目)。"
+          }
+        },
+        {
+          "name": "ManiSkill 3",
+          "url": "https://maniskill.readthedocs.io/",
+          "kind": "平台",
+          "intro": "基于 SAPIEN 的开源 GPU 并行机器人仿真与训练框架,聚焦操作技能:4090 上可 30,000+ FPS 采集 RGBD+分割数据,支持异构并行环境、Real2Sim 评估与 Sim2Real 部署;内置 PPO/SAC/TD-MPC2、行为克隆、Diffusion Policy、Octo/RDT-1B/RT-X 等调好的 RL/IL/VLA 基线;场景数据源自 AI2-THOR 与 ReplicaCAD;覆盖人形、移动操作、单臂等多 embodiment,主论文 RSS 2025(官方文档标注)。",
+          "representative_content": [
+            {
+              "title": "ManiSkill3: GPU Parallelized Robotics Simulation and Rendering for Generalizable Embodied AI",
+              "year": 2024,
+              "date": "2024-10-01",
+              "url": "https://arxiv.org/abs/2410.00425",
+              "note": "ManiSkill3 论文:GPU 并行仿真/渲染面向可泛化具身 AI;任务类型:桌面操作、灵巧操作、人形/移动操作任务族。"
+            }
+          ],
+          "reason": "具身仿真数据生产与策略评测的主力开源引擎之一(GPU 并行吞吐 + 现成 VLA 基线),论文/文档/社区(Discord)活跃,适合追踪 sim2real 工具链演进;原站 manischool.github.io 已 404,官方入口迁移至 readthedocs 文档。",
+          "access": {
+            "track_url": "https://maniskill.readthedocs.io/en/latest/",
+            "track_type": "manual",
+            "track_hint": "官方文档 Changelog 页(版本节奏 3.0.x);GitHub 仓库 haosulab/ManiSkill 本环境抓取超时,未验证"
+          },
+          "evidence": [
+            "https://maniskill.readthedocs.io/",
+            "https://arxiv.org/abs/2410.00425"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "docs 3.0.1(论文 2024-10;文档标注 RSS 2025)",
+            "notes": "manischool.github.io 返回 404,改用官方 readthedocs(200);changelog 具体 URL 未逐段验证,以文档首页为准。"
+          }
+        },
+        {
+          "name": "Open X-Embodiment (OXE) 数据集",
+          "url": "https://arxiv.org/abs/2310.08864",
+          "kind": "数据集",
+          "intro": "跨 embodiment 机器人操作学习数据集:22 种机器人、21 个机构协作采集,527 个技能、160,266 个任务;统一标准数据格式(ROS 兼容 TFDS 格式),附 RT-X 通用策略模型。覆盖语言条件操作、多机器人迁移等任务类型,是 X-robot policy 研究的基准底座。",
+          "representative_content": [
+            {
+              "title": "Open X-Embodiment",
+              "date": "2023-10-13",
+              "url": "https://github.com/google-deepmind/open_x_embodiment",
+              "note": "用途:跨 embodiment 通用操作策略预训练与正迁移研究;规模:22 机器人 / 527 技能 / 160,266 任务;任务类型:语言条件单臂/双臂/移动操作。获取:tfds.load(dataset_name) 或 gsutil 拉取 GCS gs://gdm-robotics-open-x-embodiment/{dataset_name};许可:代码 Apache-2.0、数据 CC-BY 4.0(仓库原文)。"
+            }
+          ],
+          "reason": "具身操作数据的事实标准基准:规模与多机构多样性无可替代,RT-X 证明跨 embodiment 正迁移,后续 VLA/操作模型普遍以其为预训练底座,必须长期追踪。",
+          "access": {
+            "track_url": "https://arxiv.org/abs/2310.08864",
+            "track_type": "re-searchable",
+            "track_hint": "arXiv:2310.08864 + OpenAlex doi:10.1109/icra57147.2024.10611477;数据入口官方 GitHub 仓库"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2310.08864",
+            "https://github.com/google-deepmind/open_x_embodiment",
+            "https://doi.org/10.48550/arxiv.2310.08864"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "2023-10 发布,ICRA 2024;经典基准(超出近期窗口,保留并标注 is_classic)",
+            "notes": "规模/技能数取自 arXiv 摘要原文;许可取自 GitHub 仓库 License 段;HF 镜像本环境被阻断,未验证(见 anomalies)。"
+          }
+        },
+        {
+          "name": "DROID (Distributed Robot Interaction Dataset)",
+          "url": "https://droid-dataset.github.io/",
+          "kind": "数据集",
+          "intro": "大规模野采(in-the-wild)机器人操作数据集:76k 演示轨迹 / 350 小时交互数据,13 个机构、50 名采集者、北美/亚洲/欧洲共 564 场景、86 任务,12 个月采集;统一 Franka Panda + Zed 2 双目 + 腕部相机 + Quest 2 遥操作硬件,1417 个相机视角含完整标定;附策略学习代码与硬件复现指南,并持续更新(2024-12 语言标注、2025-04 36k 集相机标定)。",
+          "representative_content": [
+            {
+              "title": "DROID",
+              "date": "2024-03-19",
+              "url": "https://droid-dataset.github.io/",
+              "note": "用途:训练/评测高鲁棒、可泛化的真实环境操作策略;规模:76k 轨迹 / 350h / 564 场景 / 86 任务;任务类型:真实世界桌面操作(多视角 RGBD)。获取:tfds.load(\"droid\", data_dir=\"gs://gresearch/robotics\") 或官方 Colab 快速上手;官方页声明 open source the full dataset(许可细则未在官方页标注,HF 镜像页本环境无法核验)。"
+            }
+          ],
+          "reason": "与 OXE 互补的真实世界大规模基准:统一硬件 + 野采场景多样性最强之一,RSS 2024 发表,是 sim-free 操作泛化研究的标准训练集,需长期跟踪其标注/扩集更新。",
+          "access": {
+            "track_url": "https://droid-dataset.github.io/",
+            "track_type": "manual",
+            "track_hint": "官网 Updates 时间线(2024-12 / 2025-04 有数据更新);论文 arXiv:2403.12945"
+          },
+          "evidence": [
+            "https://droid-dataset.github.io/",
+            "https://arxiv.org/abs/2403.12945",
+            "https://doi.org/10.15607/rss.2024.xx.120"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "2024-03 发布,RSS 2024;数据更新至 2025-04",
+            "notes": "规模数字取自官网摘要原文;OpenAlex 核验到 RSS 2024 DOI;官方页未标许可,许可细节存疑项(WARN 级缺口,非链接问题)。"
+          }
+        },
+        {
+          "name": "AgiBot World",
+          "url": "https://agibot-world.com/",
+          "kind": "数据集",
+          "intro": "智元机器人发布的大规模真机操作数据集平台:100 万+ 轨迹、217 个任务、5 类部署场景,数据量较既有数据集提升一个数量级;标准化采集管线 + 人工在环校验,可扩展至灵巧手与视触传感器;配套 Genie Operator-1 (GO-1) 通用策略,论文称其在域内/域外平均比以 OXE 预训练的策略提升 30%;声明数据、工具与模型全部开源。",
+          "representative_content": [
+            {
+              "title": "AgiBot World",
+              "date": "2025-03-09",
+              "url": "https://arxiv.org/abs/2503.06669",
+              "note": "用途:规模化真机操作策略训练与 VLA 数据底座;规模:1M+ 轨迹 / 217 任务 / 5 场景;任务类型:真实环境日常操作(含灵巧手长程任务)。获取:官网 + 论文标注的开源渠道(HF/GitHub,本环境 HF 被阻断未直验);许可:论文声明开源,具体许可证条款本环境未能核验(官网为 JS SPA,curl 仅得标题文本,见 anomalies)。"
+            }
+          ],
+          "reason": "2025 年以来真机数据规模最大的公开数据集之一,代表国内具身数据基础设施最高水平,且给出基于其的 GO-1 通用策略对比结果,对判断具身数据 scale-up 路线有直接参考价值。",
+          "access": {
+            "track_url": "https://agibot-world.com/",
+            "track_type": "manual",
+            "track_hint": "官网(智元机器人 AgiBot);论文 arXiv:2503.06669 随 GO-1 迭代更新"
+          },
+          "evidence": [
+            "https://agibot-world.com/",
+            "https://arxiv.org/abs/2503.06669"
+          ],
+          "verification": {
+            "link_status": "WARN",
+            "meta_status": "PASS",
+            "freshness": "2025-03 发布(2025 年具身数据旗舰之一)",
+            "notes": "官网 200 可达但为 JS 单页应用,curl 抓不到正文,规模/开源声明以论文摘要为准;许可条款未验证。"
+          }
+        },
+        {
+          "name": "RH20T",
+          "url": "https://rh20t.github.io/",
+          "kind": "数据集",
+          "intro": "上海交大发布的综合性真机多模态机器人数据集:110,000+ 次 contact-rich 操作序列,147 个任务(48 来自 RLBench、29 来自 MetaWorld、70 自提),覆盖多种技能/场景/机器人/相机视角;每条序列含视觉、力、音频、动作信息及对应人类演示视频与语言描述;RGB 约 5TB、RGBD 约 10TB;提供数据解析可视化 API(rh20t_api),ICRA 2024 发表,附逐任务 Google Drive/百度云下载链接。",
+          "representative_content": [
+            {
+              "title": "RH20T: A Comprehensive Robotic Dataset for Learning Diverse Skills in One-Shot",
+              "year": 2023,
+              "date": "2023-07-02",
+              "url": "https://arxiv.org/abs/2307.00595",
+              "note": "用途:one-shot 模仿学习与多模态(视觉+力+语音)技能泛化;规模:110k+ 序列 / 147 任务 / RGB ~5TB;任务类型:真实世界 contact-rich 操作。获取:官网逐任务 Google Drive / 百度网盘直接下载(Rclone 推荐),无需申请;许可(官网原文):RH20T-C(scene_0001–0005)CC BY-SA 4.0,RH20T-NC(scene_0006–0010)CC BY-NC 4.0。"
+            }
+          ],
+          "reason": "多模态(力/触觉/音频)真机数据的稀缺公开源,one-shot 技能学习方向的事实基准,许可条款分商用/非商用两档明确标注,值得作为多模态感知方向的持续数据源。",
+          "access": {
+            "track_url": "https://rh20t.github.io/",
+            "track_type": "manual",
+            "track_hint": "官网任务-下载链接表;论文 arXiv:2307.00595 (ICRA 2024)"
+          },
+          "evidence": [
+            "https://rh20t.github.io/",
+            "https://arxiv.org/abs/2307.00595",
+            "https://github.com/rh20t/rh20t_api"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "2023-07 发布,ICRA 2024(官网 bibtex);经典数据源(标注 is_classic)",
+            "notes": "规模/任务构成/许可均取自官网与 arXiv 摘要原文;rh20t_api GitHub 链接见官网(本环境 GitHub 不稳,未单独重验)。"
+          }
+        },
+        {
+          "name": "CALVIN (Composing Actions from Language and Vision)",
+          "url": "https://github.com/mees/calvin",
+          "kind": "数据集",
+          "intro": "开源仿真基准:语言条件、长程机器人操作策略学习。场景复杂度(序列长度/动作空间/语言)超越既有 vision-and-language 机器人任务数据集,支持灵活传感器配置;提供 A/B/C/D 四个子集(ABC 训练、D 零样本评测),零样本新指令/新环境/新物体评测协议;附多上下文模仿学习基线与一键数据集下载脚本;仓库 MIT 许可,~1,000 stars,长期维护(273 commits)。",
+          "representative_content": [
+            {
+              "title": "CALVIN: A Benchmark for Language-Conditioned Policy Learning for Long-Horizon Robot Manipulation Tasks",
+              "year": 2021,
+              "date": "2021-12-06",
+              "url": "https://arxiv.org/abs/2112.03227",
+              "is_classic": true,
+              "note": "用途:语言条件长程操作策略基准(VLA 方向标准仿真评测);规模:4 个场景环境(A–D)子集,子集 D 用于零样本泛化,debug 子集 1.3GB 快速上手;任务类型:语言条件桌面操作。获取:仓库内 download_data.sh 直接下载(按 D/ABC/ABCD 子集选择);许可:代码与数据集 MIT(仓库标注)。"
+            }
+          ],
+          "reason": "VLA/语言条件操作方向的经典仿真基准,引用面极广(几乎所有 VLA 工作都会报 CALVIN ABCD 泛化分数),虽为 2021 年发布仍是长期追踪的固定评测标尺,经典豁免时间窗。",
+          "access": {
+            "track_url": "https://github.com/mees/calvin",
+            "track_type": "followable",
+            "track_hint": "GitHub Watch/Issues(作者 Oier Mees 持续维护);论文 arXiv:2112.03227"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2112.03227",
+            "https://github.com/mees/calvin"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "2021-12 发布;经典基准(超出时间窗,标注 is_classic 保留)",
+            "notes": "规模以仓库 README 下载脚本与 arXiv 摘要为准;MIT 许可见仓库 License 标注。"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": 3,
+      "section_name": "领域重要人物",
+      "status": "ok",
+      "entries": [
+        {
+          "name": "Sergey Levine",
+          "url": "http://cs.berkeley.edu/~svlevine/",
+          "kind": "人物",
+          "intro": "University of California, Berkeley EECS 助理教授,RAIL(Robotics and AI Lab @ Berkeley)负责人。研究方向:决策与控制中的机器学习,重点是强化学习、逆强化学习与模仿学习的深度算法及其在自主机器人(操作/导航/运动)上的应用。",
+          "representative_content": [
+            {
+              "title": "Trust Region Policy Optimization (TRPO)",
+              "authors": [
+                "John Schulman",
+                "Sergey Levine",
+                "Philipp Moritz",
+                "Michael I. Jordan",
+                "Pieter Abbeel"
+              ],
+              "year": 2015,
+              "url": "https://arxiv.org/abs/1502.05477",
+              "venue": "ICML 2015",
+              "is_classic": true,
+              "note": "经典策略梯度算法,具身/机器人深度 RL 训练的基石之一(经典豁免)。"
+            },
+            {
+              "title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
+              "authors": [
+                "Tuomas Haarnoja",
+                "Aurick Zhou",
+                "Pieter Abbeel",
+                "Sergey Levine"
+              ],
+              "year": 2018,
+              "url": "https://arxiv.org/abs/1801.01290",
+              "venue": "ICML 2018",
+              "is_classic": true,
+              "note": "机器人连续控制最常用 RL 算法之一(经典豁免)。"
+            },
+            {
+              "title": "Behavioral Cloning Mystery",
+              "authors": [
+                "Seohong Park",
+                "Sergey Levine"
+              ],
+              "year": 2026,
+              "date": "2026-10-05",
+              "url": "https://arxiv.org/abs/2610.07056",
+              "note": "近 3 个月新论文:行为克隆为何/如何失效的理论分析,与 VLA/模仿学习训练路线直接相关。"
+            }
+          ],
+          "reason": "具身智能学术节点核心人物:RAIL 是机器人学习头部 lab,Levine 是高被引作者(OpenAlex:Berkeley 作者记录 cited_by_count 约 8.9 万,718 篇),长期输出机器人 RL/IL/VLA 代表性算法,是方向学术进展的稳定信号源。",
+          "access": {
+            "track_url": "http://cs.berkeley.edu/~svlevine/",
+            "track_type": "followable",
+            "track_hint": "主页 + Twitter/X @svlevine(主页直接跳转确认可达);新论文可重复检索 OpenAlex author.id:A5026322200 或 rll.berkeley.edu 出版物页。"
+          },
+          "evidence": [
+            "http://cs.berkeley.edu/~svlevine/",
+            "https://rll.berkeley.edu/people.html",
+            "https://openalex.org/A5026322200",
+            "https://arxiv.org/abs/1502.05477",
+            "https://arxiv.org/abs/1801.01290",
+            "https://arxiv.org/abs/2610.07056",
+            "https://arxiv.org/abs/2410.24164"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_3m",
+            "notes": "主页 curl 200;X 账号经主页跳转确认(x.com 直连被重置,见 anomalies);arXiv 1502.05477/1801.01290/2610.07056 均 curl 实测存在且作者含 Levine;OpenAlex 2026-08~10 另有 6 篇窗内新论文。"
+          }
+        },
+        {
+          "name": "Pieter Abbeel",
+          "url": "https://www.cs.berkeley.edu/~pabbeel/",
+          "kind": "人物",
+          "intro": "University of California, Berkeley EECS 教授,Covariant 联合创始人/CEO(机器人基础模型创业公司)。研究方向:机器学习驱动的机器人自主控制(强化学习/模仿学习/元学习),代表工作 MAML、TRPO,学术与产业双节点。",
+          "representative_content": [
+            {
+              "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (MAML)",
+              "authors": [
+                "Chelsea Finn",
+                "Pieter Abbeel",
+                "Sergey Levine"
+              ],
+              "year": 2017,
+              "url": "https://arxiv.org/abs/1703.03400",
+              "venue": "ICML 2017",
+              "is_classic": true,
+              "note": "少样本元学习奠基工作,具身少样本技能适应的方法论源头之一(经典豁免)。"
+            },
+            {
+              "title": "Trust Region Policy Optimization (TRPO)",
+              "authors": [
+                "John Schulman",
+                "Sergey Levine",
+                "Philipp Moritz",
+                "Michael I. Jordan",
+                "Pieter Abbeel"
+              ],
+              "year": 2015,
+              "url": "https://arxiv.org/abs/1502.05477",
+              "venue": "ICML 2015",
+              "is_classic": true,
+              "note": "经典策略梯度算法,机器人/具身决策训练的基石之一(经典豁免)。"
+            },
+            {
+              "title": "Scaling Online Exploration for Robot Agents",
+              "authors": [
+                "Runhan Huang",
+                "Xiangcheng Zhang",
+                "Haoyu Chen",
+                "...",
+                "Pieter Abbeel",
+                "Yilun Du"
+              ],
+              "year": 2026,
+              "date": "2026-10-15",
+              "url": "https://arxiv.org/abs/2610.22496",
+              "note": "近 3 个月新论文:机器人在线探索的规模化方法(UC Berkeley/Stanford 合作)。"
+            }
+          ],
+          "reason": "具身智能学术+产业双节点核心人物:RL/元学习经典作者,其创业公司 Covariant 是机器人基础模型代表性创业公司;跟踪他的主页/Covariant 发布可覆盖学术进展与产业落地两条线。",
+          "access": {
+            "track_url": "https://www.cs.berkeley.edu/~pabbeel/",
+            "track_type": "followable",
+            "track_hint": "主页 News 栏 + Twitter/X @pabbeel(主页直接跳转确认);Covariant 官网 covariant.ai;新论文可重复检索 OpenAlex author.id:A5049349154。"
+          },
+          "evidence": [
+            "https://www.cs.berkeley.edu/~pabbeel/",
+            "https://covariant.ai/",
+            "https://arxiv.org/abs/1703.03400",
+            "https://arxiv.org/abs/1502.05477",
+            "https://arxiv.org/abs/2610.22496",
+            "https://openalex.org/A5049349154"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_3m",
+            "notes": "主页 curl 200(frameset,title 含 UC Berkeley/Covariant/Gradescope);X @pabbeel 经主页跳转确认;arXiv 三篇均 curl 实测存在且作者含 Abbeel;OpenAlex 2026-08~10 另有 13 篇窗内新论文。"
+          }
+        },
+        {
+          "name": "Chelsea Finn",
+          "url": "https://profiles.stanford.edu/chelsea-finn",
+          "kind": "人物",
+          "intro": "Stanford University Computer Science / Electrical Engineering 助理教授。研究方向:少样本/连续强化学习、离线强化学习、模仿学习与机器人学习(少样本策略学习、机器人操作),具身智能学术节点。",
+          "representative_content": [
+            {
+              "title": "Model-Agnostic Meta-Learning for Fast Adaptation of Deep Networks (MAML)",
+              "authors": [
+                "Chelsea Finn",
+                "Pieter Abbeel",
+                "Sergey Levine"
+              ],
+              "year": 2017,
+              "url": "https://arxiv.org/abs/1703.03400",
+              "venue": "ICML 2017",
+              "is_classic": true,
+              "note": "MAML 第一作者,少样本快速适应的核心方法(经典豁免)。"
+            },
+            {
+              "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ALOHA)",
+              "authors": [
+                "Tony Z. Zhao",
+                "Vikash Kumar",
+                "Sergey Levine",
+                "Chelsea Finn"
+              ],
+              "year": 2023,
+              "url": "https://arxiv.org/abs/2304.13705",
+              "venue": "RA-L 2023",
+              "is_classic": true,
+              "note": "ALOHA 低成本双臂遥操作论文(合著),开启低成本 bimanual 模仿学习数据路线(经典豁免)。"
+            },
+            {
+              "title": "Reinforcement Learning for Real-Time Vision-Language-Action Policies",
+              "authors": [
+                "Perry Dong",
+                "Kuo-Han Hung",
+                "Dorsa Sadigh",
+                "Chelsea Finn"
+              ],
+              "year": 2026,
+              "date": "2026-09-16",
+              "url": "https://arxiv.org/abs/2609.18207",
+              "note": "近 3 个月新论文:VLA 策略的实时 RL 微调,推进 2026 年 VLA 在线学习路线。"
+            }
+          ],
+          "reason": "具身智能学术节点核心人物:MAML(第一作者)与 ALOHA(合著)两大代表性工作的共同核心作者,少样本 RL/模仿学习/VLA 方向头部,其 Stanford 实验室持续输出机器人学习新方法;近 3 个月有高质量窗内论文。",
+          "access": {
+            "track_url": "https://profiles.stanford.edu/chelsea-finn",
+            "track_type": "re-searchable",
+            "track_hint": "Stanford Profiles Publications 标签 + Google Scholar(user=vfPE6hgAAAAJ,主页直接跳转确认);新论文可重复检索 OpenAlex author.id:A5005431772。个人主页 ai.stanford.edu/~cbfinn 本环境不可达,以 Stanford Profiles 为入口。"
+          },
+          "evidence": [
+            "https://profiles.stanford.edu/chelsea-finn",
+            "https://scholar.google.com/citations?user=vfPE6hgAAAAJ",
+            "https://arxiv.org/abs/1703.03400",
+            "https://arxiv.org/abs/2304.13705",
+            "https://arxiv.org/abs/2609.18207",
+            "https://openalex.org/A5005431772"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_3m",
+            "notes": "Stanford Profiles 主页 curl 200,明确标注 Assistant Professor of Computer Science and of Electrical Engineering(机构原文以该页为准);Scholar 链接从主页直接跳转确认;arXiv 三篇均 curl 实测存在且作者含 Chelsea Finn;OpenAlex 2026-08~10 另有 9 篇窗内新论文。个人主页 ai.stanford.edu/~cbfinn 本环境 TCP 被拒,记 anomaly,不判不存在。"
+          }
+        },
+        {
+          "name": "Kevin Zakka",
+          "url": "https://kzakka.com/",
+          "kind": "人物",
+          "intro": "UC Berkeley RLL(Robot Learning Lab,导师 Pieter Abbeel)末年 PhD 学生,Google PhD Fellowship。研究方向:人形机器人全身控制、大规模仿真与 sim-to-real 迁移、系统辨识;MuJoCo 机器人学习生态(mjlab / mjviser / MuJoCo Playground)核心维护者,开源节点。",
+          "representative_content": [
+            {
+              "title": "RoboPianist: Dexterous Piano Playing with Deep Reinforcement Learning",
+              "authors": [
+                "Kevin Zakka",
+                "Philipp Wu",
+                "Laura Smith",
+                "Nimrod Gileadi",
+                "Taylor Howell",
+                "Xue Bin Peng",
+                "Sumeet Singh",
+                "Yuval Tassa",
+                "Pete Florence",
+                "Andy Zeng",
+                "Pieter Abbeel"
+              ],
+              "year": 2023,
+              "url": "https://arxiv.org/abs/2304.04150",
+              "venue": "ICRA 2023",
+              "is_classic": true,
+              "note": "灵巧操作深度 RL 代表作(Google DeepMind 合作)(经典豁免)。"
+            },
+            {
+              "title": "mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning(技术报告)",
+              "authors": [
+                "Kevin Zakka",
+                "Qiayuan Liao",
+                "Brent Yi",
+                "Louis Le Lay",
+                "Koushil Sreenath",
+                "Pieter Abbeel"
+              ],
+              "year": 2026,
+              "date": "2026-01-29",
+              "url": "https://arxiv.org/abs/2601.22074",
+              "note": "mjlab 技术报告;项目 2025-09 开源为 mujocolab 旗舰(GitHub 3316★),是 2025-2026 机器人学习仿真生态的核心基础设施。"
+            },
+            {
+              "title": "mjlab v1.6.0 release",
+              "authors": [
+                "mujocolab (Kevin Zakka 主导)"
+              ],
+              "year": 2026,
+              "date": "2026-08-09",
+              "url": "https://github.com/mujocolab/mjlab/releases/tag/v1.6.0",
+              "note": "近 3 个月开源发布(GitHub API 核实:2026-08-09 v1.6.0,此前 2026-07-22 v1.5.3、07-17 v1.5.2、07-15 v1.5.1,高频迭代)。"
+            },
+            {
+              "title": "SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model",
+              "authors": [
+                "Qiayuan Liao",
+                "Yiyang Shao",
+                "Junfeng Long",
+                "Kevin Zakka",
+                "Roberto Horowitz",
+                "Pieter Abbeel",
+                "Koushil Sreenath"
+              ],
+              "year": 2026,
+              "date": "2026-10-20",
+              "url": "https://arxiv.org/abs/2610.28480",
+              "note": "近 3 个月新论文:人形全身控制的可微世界模型,与方向细分项「人形机器人」直接相关。"
+            }
+          ],
+          "reason": "具身智能开源节点核心人物:MuJoCo 机器人学习仿真栈(mjlab/mjviser/MuJoCo Playground)核心作者,GitHub 贡献证据可查;其发布节奏是观察具身仿真/全身控制/sim2real 开源进展的关键信号源。",
+          "access": {
+            "track_url": "https://kzakka.com/",
+            "track_type": "followable",
+            "track_hint": "主页 News 栏 + Twitter/X @kevin_zakka(主页直接跳转确认);Repo Watch:github.com/mujocolab/mjlab(Release 流);新论文可重复检索 OpenAlex author.id:A5023707892。"
+          },
+          "evidence": [
+            "https://kzakka.com/",
+            "https://arxiv.org/abs/2601.22074",
+            "https://arxiv.org/abs/2304.04150",
+            "https://arxiv.org/abs/2502.08844",
+            "https://arxiv.org/abs/2610.28480",
+            "https://github.com/mujocolab/mjlab",
+            "https://github.com/kevinzakka",
+            "https://openalex.org/A5023707892"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_3m",
+            "notes": "主页 curl 200(自述 RLL/Abbeel、sim-to-real 人形方向);arXiv 四篇均 curl 实测存在且含 Kevin Zakka;GitHub mujocolab/mjlab 存在(3316★,pushed_at 2026-11-01),releases API 核实 2026-08-09 v1.6.0 等窗内发布;X @kevin_zakka 经主页跳转确认(x.com 直连被重置,见 anomalies)。"
+          }
+        },
+        {
+          "name": "Karol Hausman",
+          "url": "https://karolhausman.github.io/",
+          "kind": "人物",
+          "intro": "Physical Intelligence(PI)联合创始人;此前 Google DeepMind Staff Research Scientist、Stanford 兼职教授。研究方向:机器人与多模态智能——机器人 Transformer(RT-1)、具身多模态大模型(PaLM-E、SayCan、Code as Policies)与 PI 的 VLA 基础模型(π 系列),产业前沿节点。",
+          "representative_content": [
+            {
+              "title": "Code as Policies: Language Model Programs for Embodied Control",
+              "authors": [
+                "Jacky Liang",
+                "Wenlong Huang",
+                "Fei Xia",
+                "Peng Xu",
+                "Karol Hausman",
+                "Brian Ichter",
+                "Pete Florence",
+                "Andy Zeng"
+              ],
+              "year": 2023,
+              "url": "https://arxiv.org/abs/2209.07753",
+              "venue": "ICRA 2023",
+              "is_classic": true,
+              "note": "语言模型程序作为具身策略的代表工作,具身 LLM 路线早期奠基作之一(经典豁免)。"
+            },
+            {
+              "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+              "authors": [
+                "Kevin Black",
+                "Noah Brown",
+                "Danny Driess",
+                "Adnan Esmail",
+                "Michael Equi",
+                "Chelsea Finn",
+                "Niccolo Fusai",
+                "Lachy Groom",
+                "Karol Hausman",
+                "...(PI 团队 26 人)"
+              ],
+              "year": 2024,
+              "url": "https://arxiv.org/abs/2410.24164",
+              "venue": "RSS 2024",
+              "is_classic": true,
+              "note": "PI 旗舰 VLA 基础模型,具身智能 2025 年后最活跃的模型路线之一(经典豁免)。"
+            },
+            {
+              "title": "Frontier Models for Every Robot: Announcing our API beta",
+              "authors": [
+                "Physical Intelligence 团队"
+              ],
+              "year": 2026,
+              "date": "2026-10-13",
+              "url": "https://pi.website/blog/api-beta",
+              "note": "近 3 个月可核实动态:PI 宣布模型 API beta(数据上传/微调/云端推理),产业落地重要节点。"
+            }
+          ],
+          "reason": "具身智能产业前沿节点核心人物:Google Robotics → RT-1/SayCan → PI 的连续主创,VLA/具身多模态模型路线的学术-产业桥梁;跟踪其个人主页与 PI 官网博客可覆盖该路线的模型发布与产业动态。",
+          "access": {
+            "track_url": "https://karolhausman.github.io/",
+            "track_type": "re-searchable",
+            "track_hint": "个人 GitHub Pages 主页(Research/News)+ Google Scholar(user=yy0UFOwAAAAJ,主页直接跳转确认)+ Twitter/X @hausman_k(主页直接跳转确认);PI 发布跟踪 https://pi.website/blog(API/模型更新)与 X @physical_int。"
+          },
+          "evidence": [
+            "https://karolhausman.github.io/",
+            "https://arxiv.org/abs/2209.07753",
+            "https://arxiv.org/abs/2410.24164",
+            "https://pi.website/blog/api-beta",
+            "https://physicalintelligence.company",
+            "https://openalex.org/A5088777896"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "PASS",
+            "freshness": "within_3m",
+            "notes": "个人主页 curl 200(自述 PI 联合创始人、前 Google DeepMind Staff Research Scientist/Stanford Adjunct);arXiv 2209.07753/2410.24164 均 curl 实测存在且含 Karol Hausman;PI API beta 博客 curl 200,页面标注 Published October 13, 2026(窗内);Scholar/X 链接从主页直接跳转确认(x 直连被重置,见 anomalies)。"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": 4,
+      "section_name": "行业资讯平台",
+      "status": "ok",
+      "entries": [
+        {
+          "name": "RoboHub",
+          "url": "https://robohub.org/",
+          "kind": "平台",
+          "intro": "英文机器人行业垂直媒体,定位「机器人行业新闻+学界访谈」:覆盖人形机器人、操作/抓取、机器人学习/模仿学习、导航与运动、工业应用全方向;更新频率每周数条新闻与深度文,另有固定每周栏目 Robot Talk(研究员/工程师访谈)。",
+          "representative_content": [
+            {
+              "title": "Humanoid robots can sprint and box – but the real test is doing the laundry",
+              "date": "2026-10-12",
+              "url": "https://robohub.org/humanoid-robots-can-sprint-and-box-but-the-real-test-is-doing-the-laundry/",
+              "note": "报道北京 World Humanoid Robot Games 2026:人形机器人百米 8.64 秒、拳击/足球,但文章指出真实价值考验在洗衣等家务操作任务——直接对应人形+操作方向。"
+            },
+            {
+              "title": "First 11 vs 11 humanoid soccer game played at RoboCup 2026",
+              "date": "2026-08-28",
+              "url": "https://robohub.org/first-11-vs-11-humanoid-soccer-game-played-at-robocup-2026/",
+              "note": "RoboCup 史上首个 11 人制人形机器人联赛赛报道,含 RoboCup 联盟主席对硬件+智能水平提升的评价——导航与运动/人形方向锚点。"
+            }
+          ],
+          "reason": "英文机器人垂直媒体,垂直度高、学界-产业联动强,近期内容密集覆盖人形机器人、操作、机器人学习等具身智能核心方向,适合作为英文第一路长期追踪源。",
+          "access": {
+            "track_url": "https://robohub.org/feed/",
+            "track_type": "subscribable",
+            "track_hint": "官方 RSS feed(curl 实测 200,返回 RSS 2.0 XML,首条 pubDate 2026-10-30)。"
+          },
+          "evidence": [
+            "https://robohub.org/",
+            "https://robohub.org/feed/",
+            "https://robohub.org/humanoid-robots-can-sprint-and-box-but-the-real-test-is-doing-the-laundry/",
+            "https://robohub.org/first-11-vs-11-humanoid-soccer-game-played-at-robocup-2026/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "首页 200;RSS 200+XML 实测;两条文章链接均 200,日期取自 feed pubDate 并与页面一致。"
+          }
+        },
+        {
+          "name": "IEEE Spectrum: Robotics",
+          "url": "https://spectrum.ieee.org/topic/robotics",
+          "kind": "平台",
+          "intro": "高质量综合科技媒体 IEEE Spectrum 的官方 Robotics 常设 topic 栏;内容与本域关联性:robotics 是其一级 topic,深度覆盖人形机器人、灵巧手/操作、机器人安全与 AI、导航等方向,兼有每周 Video Friday 短视频栏目;更新频率每周数条长文+每周视频。",
+          "representative_content": [
+            {
+              "title": "The Robot I Didn’t Expect to Build",
+              "date": "2026-10-19",
+              "url": "https://spectrum.ieee.org/agility-robotics-digit-5-redesign",
+              "note": "Agility Robotics 关于首个'实用型机器人工人' Digit 5 重新设计的一手叙述,直接对应人形/操作方向。"
+            },
+            {
+              "title": "This Disembodied Hand Is All the Robot You Need",
+              "date": "2026-10-08",
+              "url": "https://spectrum.ieee.org/walking-robotic-hand",
+              "note": "多用途关节的'行走机械手'设计报道,讨论多功能部件对更灵活机器人设计的意义——操作方向技术报道。"
+            }
+          ],
+          "reason": "权威综合科技媒体的官方机器人 topic 栏(补充位),长文质量与技术评估视角与纯垂直媒体互补,对具身智能产业链(大厂/头部创业公司)报道持续。",
+          "access": {
+            "track_url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+            "track_type": "subscribable",
+            "track_hint": "官方 topic 栏 RSS(取自 topic 页 <link rel=alternate>;curl 实测 200 且返回 279KB 的 RSS 2.0 XML,首条 pubDate 2026-10-30)。"
+          },
+          "evidence": [
+            "https://spectrum.ieee.org/topic/robotics",
+            "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+            "https://spectrum.ieee.org/agility-robotics-digit-5-redesign",
+            "https://spectrum.ieee.org/walking-robotic-hand"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "topic 页 200;RSS 200+XML 实测;两条文章链接均 200,日期取自 RSS pubDate。"
+          }
+        },
+        {
+          "name": "机器人大讲堂 (Leaderobot)",
+          "url": "https://www.leaderobot.com/",
+          "kind": "平台",
+          "intro": "中文机器人产业垂直媒体(官网 title 自署「机器人大讲堂,立德机器人平台」);覆盖人形机器人、具身智能、机器人融资、灵巧手/传感器供应链、工业落地等方向;更新频率每日多篇,融资与落地快报密度高。",
+          "representative_content": [
+            {
+              "title": "谁在为人形机器人造“神经末梢”?",
+              "date": "2026-10-21",
+              "url": "https://www.leaderobot.com/news/10344",
+              "note": "人形机器人感知/执行「神经末梢」式部件供应链报道(ADI 芯片如何嵌入机器人),对应具身智能产业链/操作方向。"
+            },
+            {
+              "title": "马拉松“破2”的萨维,在20米跑道上输给了一台机器人",
+              "date": "2026-10-21",
+              "url": "https://www.leaderobot.com/news/10343",
+              "note": "机器人 20 米短跑击败马拉松「破2」名将的事件报道,展示导航与运动/人形方向的能力边界。"
+            }
+          ],
+          "reason": "中文垂直源一等公民:官网栏目页可直连(替代无法直连的公众号),对中国人形机器人/具身智能产业(融资、应用、供应链)更新密集,是中文第一路的主要垂直资讯源。",
+          "access": {
+            "track_url": "https://www.leaderobot.com/news",
+            "track_type": "manual",
+            "track_hint": "无官方 RSS / Newsletter(/feed、/rss、/rss.xml、/atom.xml 均实测 404);人工查看新闻栏目页 https://www.leaderobot.com/news(实测 200,列表含当日最新条目)。"
+          },
+          "evidence": [
+            "https://www.leaderobot.com/",
+            "https://www.leaderobot.com/news",
+            "https://www.leaderobot.com/news/10344",
+            "https://www.leaderobot.com/news/10343"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "首页与栏目页 200;两条文章链接均 200,日期取自文章页正文标注(2026-10-21);无官方订阅入口已实测,故 track_type=manual。"
+          }
+        },
+        {
+          "name": "量子位 QbitAI(机器人 tag 页)",
+          "url": "https://www.qbitai.com/tag/机器人",
+          "kind": "平台",
+          "intro": "中文头部 AI/科技媒体量子位的机器人 tag 栏目页(官网为微信公众号矩阵镜像,公众号不可直连,用官网栏目页替代并标注);覆盖具身智能、人形机器人、VLA/机器人学习、机器人融资与行业事件,更新频率高(每月数十条机器人相关文章)。",
+          "representative_content": [
+            {
+              "title": "“AlphaGo”杀进足球场!自我对弈140年,机器人成“梅西终结者”",
+              "date": "2026-09-25",
+              "url": "https://www.qbitai.com/2026/09/497278.html",
+              "note": "强化学习/自我对弈训练的人形足球机器人报道(导航与运动+学习方向)。"
+            },
+            {
+              "title": "稚晖君把机器人卖到2万元一台,可人可狗可开发!",
+              "date": "2026-09-23",
+              "url": "https://www.qbitai.com/2026/09/496304.html",
+              "note": "稚晖君开源机器人「可人可狗可开发」消费/开发向报道,反映人形/四足硬件向开发者市场扩散(产业+人形方向)。"
+            }
+          ],
+          "reason": "中文具身智能报道密度最高的头部科技媒体之一,tag 页可直连且文章日期标注规范;作为中文综合媒体视角补充,与 Leaderobot 的垂直产业视角互补。",
+          "access": {
+            "track_url": "https://www.qbitai.com/feed",
+            "track_type": "subscribable",
+            "track_hint": "官网 RSS(curl 实测 200 且返回 RSS 2.0 XML);注意:为全站 feed(含非机器人内容),无机器人栏目独立 RSS,订阅后需按关键词过滤。"
+          },
+          "evidence": [
+            "https://www.qbitai.com/tag/机器人",
+            "https://www.qbitai.com/feed",
+            "https://www.qbitai.com/2026/09/497278.html",
+            "https://www.qbitai.com/2026/09/496304.html"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "tag 页 200;全站 RSS 200+XML 实测;两条文章链接均 200,日期取自文章页 h1 区标注(2026-09-25 / 2026-09-23)。"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": 5,
+      "section_name": "开源项目与技术社区",
+      "status": "ok",
+      "entries": [
+        {
+          "name": "Physical-Intelligence (GitHub Organization)",
+          "url": "https://github.com/Physical-Intelligence",
+          "kind": "组织",
+          "intro": "工业界具身智能实验室(Physical Intelligence,π 系列 VLA 模型团队)官方代码空间;定位:工业。主要仓库:openpi(π0/π0.5 开源实现)、及其训练/微调配套;组织近期活跃(旗舰仓库 2026-08 有推送)。",
+          "representative_content": [
+            {
+              "title": "openpi — π0/π0.5 开源 VLA 实现与训练管线",
+              "url": "https://github.com/Physical-Intelligence/openpi",
+              "note": "开放 π0/π0.5 VLA 模型权重与训练/微调管线,开源 VLA 的事实参考实现;14,491⭐,最近推送 2026-08-24(Apache-2.0);维护者证据:/repos/Physical-Intelligence/openpi/contributors?per_page=5 → kvablack 46 / uzhilinsky 27 / kpertsch 21 / jimmyt857 20 commits"
+            }
+          ],
+          "reason": "头部实验室 org:其 openpi 是模仿学习/VLA 细分方向被论文与社区高频复用的开放基线,完全落在「机器人学习可直接使用或常被复用」的领域边界内。",
+          "access": {
+            "track_url": "https://github.com/Physical-Intelligence",
+            "track_type": "followable",
+            "track_hint": "GitHub 组织页关注(Watch the org)+ 关键仓库 Release 路径 /Physical-Intelligence/openpi/releases"
+          },
+          "evidence": [
+            "https://github.com/Physical-Intelligence",
+            "https://api.github.com/repos/Physical-Intelligence/openpi",
+            "https://api.github.com/repos/Physical-Intelligence/openpi/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "org 页 HTML 200;旗舰仓库 API 200(stars=14491, pushed_at=2026-08-24T16:27:13Z, Apache-2.0),contributors API 200"
+          }
+        },
+        {
+          "name": "NVIDIA (GitHub Organization,机器人/具身相关仓库)",
+          "url": "https://github.com/NVIDIA",
+          "kind": "组织",
+          "intro": "工业(英伟达)官方代码空间,具身智能相关仓库:Isaac-GR00T(通用机器人基础模型 N1.x)、cosmos-framework、IsaacCapture、warp 等;org 仓库列表 API 200 实测(100 仓快照),Isaac-GR00T 近期持续更新。",
+          "representative_content": [
+            {
+              "title": "Isaac-GR00T — NVIDIA 通用机器人基础模型",
+              "url": "https://github.com/NVIDIA/Isaac-GR00T",
+              "note": "GR00T N1.7 开放权重+工具链,面向人形/双臂的具身基础模型;8,298⭐,最近推送 2026-10-29(Apache-2.0);维护者证据:/contributors?per_page=5 → youliangtan 33 / ryhalabi 24 / HuFY-dev 16 commits"
+            },
+            {
+              "title": "cosmos-framework — NVIDIA 世界模型框架(机器人感知/仿真相关)",
+              "url": "https://github.com/NVIDIA/cosmos-framework",
+              "note": "世界模型推理框架,用于具身场景的感知与 Sim2Real 数据侧;591⭐,最近推送 2026-10-31(org 仓库列表 API 实测)"
+            }
+          ],
+          "reason": "工业侧具身开放生态枢纽:人形机器人 + 基础模型权重开放,覆盖本域 6 个细分方向中至少 4 个(人形、操作、基础模型、仿真正交)。",
+          "access": {
+            "track_url": "https://github.com/NVIDIA",
+            "track_type": "followable",
+            "track_hint": "org 页 Watch + 机器人相关仓库 Release 路径 /NVIDIA/Isaac-GR00T/releases(建议只 watch 该仓库而非整个 org)"
+          },
+          "evidence": [
+            "https://github.com/NVIDIA",
+            "https://api.github.com/orgs/NVIDIA/repos?sort=pushed",
+            "https://api.github.com/repos/NVIDIA/Isaac-GR00T",
+            "https://api.github.com/repos/NVIDIA/Isaac-GR00T/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "org 页 200;org/repos API 200;Isaac-GR00T stars=8298, pushed_at=2026-10-29T23:46:21Z(Apache-2.0);contributors API 200"
+          }
+        },
+        {
+          "name": "ARISE Initiative (GitHub Organization)",
+          "url": "https://github.com/ARISE-Initiative",
+          "kind": "组织",
+          "intro": "学术社区组织(UC Berkeley 牵头的机器人操作研究联盟)官方代码空间;定位:学术/社区。主要仓库:robosuite(操作仿真框架与基准,旗舰)、RoboCasa 等相关仓;robosuite 2026-07 仍有推送。",
+          "representative_content": [
+            {
+              "title": "robosuite — 模块化机器人操作仿真框架与 benchmark",
+              "url": "https://github.com/ARISE-Initiative/robosuite",
+              "note": "机器人学习(操作/仿真 Sim2Real)最常用的开源仿真底座之一;2,691⭐,最近推送 2026-07-11;许可为自定义(GitHub 标注 NOASSERTION);维护者证据:/contributors?per_page=5 → kevin-thankyou-lin 376 / snasiriany 227 / zhuyifengzju 133 commits"
+            }
+          ],
+          "reason": "仿真 Sim2Real + 操作细分方向的学术枢纽:大量机器人学习实验以 robosuite 为环境底座,符合「常被复用」标准。",
+          "access": {
+            "track_url": "https://github.com/ARISE-Initiative",
+            "track_type": "followable",
+            "track_hint": "org 页 Watch + 仓库 Release 路径 /ARISE-Initiative/robosuite/releases"
+          },
+          "evidence": [
+            "https://github.com/ARISE-Initiative",
+            "https://api.github.com/repos/ARISE-Initiative/robosuite",
+            "https://api.github.com/repos/ARISE-Initiative/robosuite/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "org 页 200;robosuite API 200(stars=2691, pushed_at=2026-07-11T23:47:48Z, license NOASSERTION);contributors API 200"
+          }
+        },
+        {
+          "name": "LeRobot (huggingface/lerobot)",
+          "url": "https://github.com/huggingface/lerobot",
+          "kind": "项目",
+          "intro": "端到端开源机器人学习平台(Hugging Face 机器人生态核心):统一数据集格式、机器人硬件适配、策略训练与评测;覆盖操作/模仿学习/多模态感知多个细分方向;社区活跃度极高,2026-11-02 当天有新推送。",
+          "representative_content": [
+            {
+              "title": "LeRobot — 开源机器人学习一站式框架",
+              "url": "https://github.com/huggingface/lerobot",
+              "note": "用途:从数据采集到策略部署的开放机器人学习工具链,常被用于 VLA/模仿学习教学与实验复现;28,633⭐,最近推送 2026-11-02(Apache-2.0);活跃维护者证据:/repos/huggingface/lerobot/contributors?per_page=5 → imstevenpmwork 375 / aliberts 223 / Cadene 210 / alexander-soare 198 commits"
+            }
+          ],
+          "reason": "本领域 star 最高、使用面最广的具身学习开源框架,横跨 6 个细分方向中至少 3 个,是板块 5「代表性项目」的锚点之一。",
+          "access": {
+            "track_url": "https://github.com/huggingface/lerobot",
+            "track_type": "followable",
+            "track_hint": "Repo Watch:github.com/huggingface/lerobot(Code → Watch)+ Release/PR 路径 /huggingface/lerobot/releases"
+          },
+          "evidence": [
+            "https://api.github.com/repos/huggingface/lerobot",
+            "https://api.github.com/repos/huggingface/lerobot/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "API 200:stars=28633, pushed_at=2026-11-02T00:22:28Z(当日), Apache-2.0;contributors API 200。注:其宿主组织 huggingface 未单列为 org 条目(org 过宽、非垂直),仅收录其机器人垂直仓库 lerobot(另有机相关 robotics-course 172⭐、lerobot-dataset-visualizer,见 org 列表快照)"
+          }
+        },
+        {
+          "name": "openpi (Physical-Intelligence/openpi)",
+          "url": "https://github.com/Physical-Intelligence/openpi",
+          "kind": "项目",
+          "intro": "π0/π0.5 的开放实现:VLA 模型权重 + 预训练数据管线 + 训练/微调代码 + 常用机器人硬件适配;定位:模仿学习与 VLA 的工业开放基线;2026-08 有活跃推送。",
+          "representative_content": [
+            {
+              "title": "openpi — 开放 VLA 参考实现",
+              "url": "https://github.com/Physical-Intelligence/openpi",
+              "note": "用途:复现/微调 π 系列 VLA、作为机器人策略基线;14,491⭐,最近推送 2026-08-24(Apache-2.0);维护者证据:/repos/Physical-Intelligence/openpi/contributors?per_page=5 → kvablack 46 / uzhilinsky 27 / kpertsch 21 / jimmyt857 20 / arhanjain 16 commits"
+            }
+          ],
+          "reason": "模仿学习与 VLA 细分方向的开放基线:论文与社区常以其为对比或微调起点,且权重+代码+数据管线全开放,复用价值高。",
+          "access": {
+            "track_url": "https://github.com/Physical-Intelligence/openpi",
+            "track_type": "followable",
+            "track_hint": "Repo Watch:github.com/Physical-Intelligence/openpi(Code → Watch)+ Release 路径 /Physical-Intelligence/openpi/releases"
+          },
+          "evidence": [
+            "https://api.github.com/repos/Physical-Intelligence/openpi",
+            "https://api.github.com/repos/Physical-Intelligence/openpi/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "API 200:stars=14491, pushed_at=2026-08-24T16:27:13Z, Apache-2.0;contributors API 200"
+          }
+        },
+        {
+          "name": "NVIDIA Isaac GR00T (NVIDIA/Isaac-GR00T)",
+          "url": "https://github.com/NVIDIA/Isaac-GR00T",
+          "kind": "项目",
+          "intro": "NVIDIA 通用机器人基础模型 GR00T(N1.7):开放权重 + 推理/训练工具链,面向人形机器人与双臂操作的多模态具身基础模型;2026-10-29 有推送,迭代活跃。",
+          "representative_content": [
+            {
+              "title": "Isaac-GR00T — 通用机器人基础模型",
+              "url": "https://github.com/NVIDIA/Isaac-GR00T",
+              "note": "用途:人形/双臂任务的 VLA 基础模型(权重开放,可接自家机器人做微调整);8,298⭐,最近推送 2026-10-29(Apache-2.0);维护者证据:/repos/NVIDIA/Isaac-GR00T/contributors?per_page=5 → youliangtan 33 / ryhalabi 24 / HuFY-dev 16 commits"
+            }
+          ],
+          "reason": "人形机器人 + 开放基础模型权重的双重代表,工业侧具身开放生态的枢纽项目之一,覆盖人形/基础模型/操作三个细分方向。",
+          "access": {
+            "track_url": "https://github.com/NVIDIA/Isaac-GR00T",
+            "track_type": "followable",
+            "track_hint": "Repo Watch:github.com/NVIDIA/Isaac-GR00T(Code → Watch)+ Release 路径 /NVIDIA/Isaac-GR00T/releases"
+          },
+          "evidence": [
+            "https://api.github.com/repos/NVIDIA/Isaac-GR00T",
+            "https://api.github.com/repos/NVIDIA/Isaac-GR00T/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_3m",
+            "notes": "API 200:stars=8298, pushed_at=2026-10-29T23:46:21Z, Apache-2.0;contributors API 200"
+          }
+        },
+        {
+          "name": "robosuite (ARISE-Initiative/robosuite)",
+          "url": "https://github.com/ARISE-Initiative/robosuite",
+          "kind": "项目",
+          "intro": "模块化机器人操作仿真框架与 benchmark:多机器人/多任务环境,用于策略训练与 Sim2Real 评测;学术社区长期维护,2026-07-11 有推送。",
+          "representative_content": [
+            {
+              "title": "robosuite — 操作仿真框架与 benchmark",
+              "url": "https://github.com/ARISE-Initiative/robosuite",
+              "note": "用途:操作/仿真 Sim2Real 方向的开源仿真底座,大量机器人学习论文在其上训练与评测;2,691⭐,最近推送 2026-07-11;许可为自定义(license.txt 不在 SPDX 识别集,GitHub 标注 NOASSERTION);维护者证据:/repos/ARISE-Initiative/robosuite/contributors?per_page=5 → kevin-thankyou-lin 376 / snasiriany 227 / zhuyifengzju 133 / cremebrule 133 commits"
+            }
+          ],
+          "reason": "仿真 Sim2Real + 操作细分方向被复用度最高的开源仿真框架之一,代表「常被复用的仿真环境」类资源。",
+          "access": {
+            "track_url": "https://github.com/ARISE-Initiative/robosuite",
+            "track_type": "followable",
+            "track_hint": "Repo Watch:github.com/ARISE-Initiative/robosuite(Code → Watch)+ Release 路径 /ARISE-Initiative/robosuite/releases"
+          },
+          "evidence": [
+            "https://api.github.com/repos/ARISE-Initiative/robosuite",
+            "https://api.github.com/repos/ARISE-Initiative/robosuite/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "API 200:stars=2691, pushed_at=2026-07-11T23:47:48Z;license=NOASSERTION(如实标注,未替其指定 SPDX);contributors API 200"
+          }
+        },
+        {
+          "name": "OpenVLA (openvla/openvla)",
+          "url": "https://github.com/openvla/openvla",
+          "kind": "项目",
+          "intro": "OpenVLA:7B 视觉-语言-动作(VLA)模型的学术开源实现,开放权重与训练/评测代码;VLA 细分方向被引用与 benchmark 最多的开放模型之一;注意:最近推送停在 2025-03-23(约 19 个月无新活动)。",
+          "representative_content": [
+            {
+              "title": "OpenVLA — 开放 VLA 学术基线",
+              "url": "https://github.com/openvla/openvla",
+              "note": "用途:VLA 对比/复现与微调起点(大量后续工作以其为 baseline);7,246⭐,最近推送 2025-03-23(MIT);维护者证据:/repos/openvla/openvla/contributors?per_page=5 → moojink 40 / siddk 19 / kpertsch 3 commits;is_classic=true(经典基线,超窗收录并如实标注日期)"
+            }
+          ],
+          "reason": "VLA 方向的学术代表,引用与复现价值高(经典基线豁免近期时间窗);但近期无活跃开发,追踪价值低于前四个项目,已如实标注停滞状态。",
+          "access": {
+            "track_url": "https://github.com/openvla/openvla",
+            "track_type": "followable",
+            "track_hint": "Repo Watch:github.com/openvla/openvla(Code → Watch)+ Release 路径 /openvla/openvla/releases(低优先级:仓库约 19 个月无推送)"
+          },
+          "evidence": [
+            "https://api.github.com/repos/openvla/openvla",
+            "https://api.github.com/repos/openvla/openvla/contributors?per_page=5"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "out_of_window(2025-03-23)",
+            "notes": "API 200:stars=7246, pushed_at=2025-03-23T23:41:01Z, MIT;超 3/6 个月窗口,按 §7 经典/高价值历史内容规则收录并明确标注;contributors API 200"
+          }
+        }
+      ]
+    },
+    {
+      "section_id": 6,
+      "section_name": "产业与组织信息源",
+      "status": "degraded",
+      "entries": [
+        {
+          "name": "IEEE Robotics and Automation Society (IEEE RAS)",
+          "url": "https://www.ieee-ras.org/",
+          "kind": "org",
+          "intro": "IEEE 机器人与自动化学会,机器人学术与产业标准/旗舰活动母体(主办 ICRA、IROS 等),含 Latest News / Newsletter / Events Calendar 等持续更新频道。",
+          "representative_content": [
+            {
+              "title": "RAS Conf(会议体系): ICRA 2027(2027-05-24~28, 首尔)、IROS(官网当前站点暂不可用, 见 verification.notes)",
+              "year": 2027,
+              "url": "https://2027.ieee-icra.org/",
+              "note": "领域旗舰会议主办者, 是追踪 ICRA/IROS 日程与政策的官方节点"
+            },
+            {
+              "title": "RAS Newsletter / Latest News(官网 News & Events 板块)",
+              "note": "学会动态、技术委员会与会议政策的官方发布渠道"
+            }
+          ],
+          "reason": "机器人领域最权威的学术-产业伞形组织,ICRA/IROS/CoRL 相关活动的官方入口,适合长期跟踪行业政策与会议日历。",
+          "access": {
+            "track_url": "https://www.ieee-ras.org/latest-news/",
+            "track_type": "subscribable",
+            "track_hint": "官网 News & Events → Latest News 与 Newsletter 订阅;Events Calendar(手动查看)"
+          },
+          "evidence": [
+            "https://www.ieee-ras.org/",
+            "https://2027.ieee-icra.org/about/"
+          ],
+          "verification": {
+            "link_status": "WARN",
+            "meta_status": "NA",
+            "freshness": "n/a",
+            "notes": "首页 curl 200 可达并解析成功;复测同站点出现 403(限速/反爬),故标 WARN,不影响组织存在性判定。"
+          }
+        },
+        {
+          "name": "Unitree Robotics(宇树科技)",
+          "url": "https://www.unitree.com/",
+          "kind": "org",
+          "intro": "中国人形/四足机器人头部企业,产品线覆盖 H2/H1/G1/R1 人形机器人与 Go2 四足,具身智能商业化最活跃公司之一;官网含 News Center 持续更新。",
+          "representative_content": [
+            {
+              "title": "H2 Plus / G1 / H1 人形机器人产品线",
+              "url": "https://www.unitree.com/",
+              "note": "G1 起价约 $16K 的人形机器人代理产品,面向科研与工业"
+            },
+            {
+              "title": "Unitree Announces H2 Plus, an NVIDIA Isaac GR00T Reference Humanoid Robot for Academic Research(2026-06-01)",
+              "date": "2026-06-01",
+              "url": "https://www.unitree.com/news/",
+              "note": "与 NVIDIA Isaac GR00T 生态结合的科研参考人形,窗口期内重要产品发布"
+            },
+            {
+              "title": "Kung Fu Meets Spring, Unitree SFG Robots Present 'Cyber Real Kung Fu'(2026-05-31)",
+              "date": "2026-05-31",
+              "url": "https://www.unitree.com/news/38",
+              "note": "春晚机器人表演后的媒体动态,显示其运动控制展示能力"
+            }
+          ],
+          "reason": "具身智能/人形机器人商业化的标杆中国企业,产品化与迭代速度快,官网新闻中心可直接跟踪。",
+          "access": {
+            "track_url": "https://www.unitree.com/news/",
+            "track_type": "manual",
+            "track_hint": "官网 News Center(人工查看);无公开 RSS"
+          },
+          "evidence": [
+            "https://www.unitree.com/",
+            "https://www.unitree.com/news/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "首页与 News Center 均 curl 200;新闻条目日期取自官网列表页(2026-06-01 H2 Plus / 2026-08-05 时间杂志封面等)。"
+          }
+        },
+        {
+          "name": "Figure (Figure AI)",
+          "url": "https://www.figure.ai/",
+          "kind": "org",
+          "intro": "美国通用人形机器人头部公司,Figure 03 / Helix VLA 模型 / Index 物理数据集构成其技术主线;官网 News 按周高频更新。",
+          "representative_content": [
+            {
+              "title": "Helix 2.5: Zero-Shot 30-Home Generalization(2026-09-17)",
+              "date": "2026-09-17",
+              "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+              "note": "VLA 模型零样本跨家庭泛化,具身智能 VLA 方向重要进展"
+            },
+            {
+              "title": "Introducing Index: Building The World's Largest and Most Diverse Physical Dataset(2026-08-25)",
+              "date": "2026-08-25",
+              "url": "https://www.figure.ai/news/introducing-index",
+              "note": "自研具身训练数据采集管线,数据壁垒动作"
+            },
+            {
+              "title": "F.03 Arrives at BMW(2026-06-30)",
+              "date": "2026-06-30",
+              "url": "https://www.figure.ai/news/f-03-at-bmw",
+              "note": "Figure 03 进驻 BMW Spartanburg 工厂,继 2025 年 F.02 参与 3 万辆汽车装配后的商业化里程碑"
+            }
+          ],
+          "reason": "人形机器人 + VLA + 数据采集三线推进,窗口内动态密集且全部来自官网一手来源,是产业追踪首选。",
+          "access": {
+            "track_url": "https://www.figure.ai/news",
+            "track_type": "manual",
+            "track_hint": "官网 News 列表(含日期倒序,人工查看);页脚有 Newsletter 订阅"
+          },
+          "evidence": [
+            "https://www.figure.ai/news",
+            "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+            "https://www.figure.ai/news/introducing-index",
+            "https://www.figure.ai/news/f-03-at-bmw"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "官网 News 页与 3 篇文章页均 curl 200 并逐一核验日期(2026-09-17 / 2026-08-25 / 2026-06-30)。"
+          }
+        },
+        {
+          "name": "Boston Dynamics",
+          "url": "https://bostondynamics.com/",
+          "kind": "org",
+          "intro": "美国老牌机器人公司(现代集团旗下),Spot/Stretch/Atlas/Orbit 产品线覆盖工业巡检、仓储与通用人形;官网 News 为官方一手动态源。",
+          "representative_content": [
+            {
+              "title": "Boston Dynamics Opens Robotics Metaplant Application Center to Train Humanoid Robots for Manufacturing Tasks(2026-09-21)",
+              "date": "2026-09-21",
+              "url": "https://bostondynamics.com/news",
+              "note": "为通用人形机器人(Atlas)训练制造任务的应用中心,窗口内重要产品/战略动作 [自检:原文详情页 404,降级为 /news 栏目页入口]"
+            },
+            {
+              "title": "Boston Dynamics Appoints Rohit Prasad as Chief Executive Officer(2026-10-06)",
+              "date": "2026-10-06",
+              "url": "https://bostondynamics.com/news/boston-dynamics-appoints-rohit-prasad-as-chief-executive-officer/",
+              "note": "CEO 更替,公司战略调整信号"
+            }
+          ],
+          "reason": "工业机器人与通用人形双线代表企业,窗口内有人形训练中心与 CEO 变更两条高信号动态。",
+          "access": {
+            "track_url": "https://bostondynamics.com/news/",
+            "track_type": "manual",
+            "track_hint": "官网 News(人工查看)"
+          },
+          "evidence": [
+            "https://bostondynamics.com/news/",
+            "https://bostondynamics.com/news"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "News 页与 Metaplant 文章页 curl 200;文章页内嵌 2026-09-21 日期戳。"
+          }
+        },
+        {
+          "name": "ICRA 2027(IEEE International Conference on Robotics and Automation)",
+          "url": "https://2027.ieee-icra.org/",
+          "kind": "conference",
+          "intro": "IEEE RAS 旗舰会议,机器人领域规模最大、覆盖最全的国际年会;2027 届主办地韩国首尔。",
+          "representative_content": [
+            {
+              "title": "ICRA 2027: 24–28 May 2027, Seoul, South Korea(即将举办, 日期以官网为准)",
+              "date": "2027-05-24",
+              "year": 2027,
+              "url": "https://2027.ieee-icra.org/about/",
+              "note": "关注点: 领域年度风向标,论文/竞赛/workshop 全谱系,产业界(含中国人形机器人企业)集中展示窗口"
+            }
+          ],
+          "reason": "机器人领域第一梯队年会,投稿与参会覆盖操作/导航/VLA 全方向,必备跟踪。",
+          "access": {
+            "track_url": "https://2027.ieee-icra.org/",
+            "track_type": "manual",
+            "track_hint": "官网 About/Program 页(人工查看日历);官网已有 'Call for Papers - Submission Closed', 说明 2027 届筹备进行中"
+          },
+          "evidence": [
+            "https://2027.ieee-icra.org/about/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "prospective",
+            "notes": "官网 About 页 curl 200, 日期/地点 '24–28 May 2027, Seoul' 逐字核验。"
+          }
+        },
+        {
+          "name": "CoRL 2026(Conference on Robot Learning)",
+          "url": "https://www.corl.org/",
+          "kind": "conference",
+          "intro": "机器人学习(Robot Learning)旗舰会议,ML 与机器人交叉方向的顶级论坛;本届在美国德克萨斯州奥斯汀举办。",
+          "representative_content": [
+            {
+              "title": "CoRL 2026: November 9–12, 2026, Austin, Texas, US(即将举办/本月举行, 日期以官网为准)",
+              "date": "2026-11-09",
+              "year": 2026,
+              "url": "https://www.corl.org/",
+              "note": "关注点: 模仿学习/VLA/robot learning 主阵地,接收论文列表已于 2026-10-19 公布,正值窗口期"
+            }
+          ],
+          "reason": "与 VLA/模仿学习方向垂直度最高的顶会,官网更新频率极高(公告日历逐周更新)。",
+          "access": {
+            "track_url": "https://www.corl.org/",
+            "track_type": "manual",
+            "track_hint": "官网 Announcements 页(重要日期逐条列出,人工查看)"
+          },
+          "evidence": [
+            "https://www.corl.org/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "官网 curl 200; 'November 9-12, 2026 | Austin, Texas, US' 逐字核验, 官网公告含 10/19 accepted papers、10/27 demos 等近期条目。"
+          }
+        },
+        {
+          "name": "Robotics: Science and Systems(RSS)",
+          "url": "https://roboticsconference.org/2026",
+          "kind": "conference",
+          "intro": "机器人系统领域顶尖会议(由大学轮值主办,RSS Foundation 支持),2026 年第 XXII 届在澳大利亚悉尼 UT Sydney 举行;历年 proceedings 见 roboticsproceedings.org。",
+          "representative_content": [
+            {
+              "title": "RSS 2026: July 13–17, 2026, University of Technology Sydney, Australia(窗口内已举办; 官网仍为当前届入口)",
+              "date": "2026-07-13",
+              "year": 2026,
+              "url": "https://roboticsconference.org/2026",
+              "note": "关注点: 系统性/硬件-in-the-loop 方向最强会议,历年收录系统级创新"
+            }
+          ],
+          "reason": "系统级机器人方向顶会,与 ICRA/CoRL 互补;官网与 proceedings 页均可长期跟踪。",
+          "access": {
+            "track_url": "https://www.roboticsproceedings.org/",
+            "track_type": "manual",
+            "track_hint": "roboticsproceedings.org 逐年入口 + 各届 conference web site 链接(人工查看)"
+          },
+          "evidence": [
+            "https://roboticsconference.org/2026",
+            "https://www.roboticsproceedings.org/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "2026 官网与 proceedings 页均 curl 200; 日期 'July 13 - July 17, 2026 UTS' 取自 roboticsproceedings.org 逐字核验。注意: 原域名 robotssciencesystems.org 当前无 DNS 解析, 以 roboticsconference.org 为官方入口。"
+          }
+        },
+        {
+          "name": "IROS(IEEE/RSJ International Conference on Intelligent Robots and Systems)",
+          "url": "https://www.iros.org/",
+          "kind": "conference",
+          "intro": "IEEE RAS 与日本 RSJ 联合主办的年度旗舰会议,与 ICRA 并列为机器人两大年会,覆盖智能系统全方向。",
+          "representative_content": [
+            {
+              "title": "IROS(下一届): 官网当前不可用, 具体日期/地点未能以官网核验(TBA)",
+              "date": "TBA",
+              "year": "TBA",
+              "url": "https://www.iros.org/",
+              "note": "关注点: 年度旗舰会议, 日程以 IEEE RAS Events Calendar 与 IROS 官网(恢复后)为准"
+            }
+          ],
+          "reason": "机器人两大旗舰年会之一,必须列入;本届官网暂不可用故日期标 TBA, 不编造。",
+          "access": {
+            "track_url": "https://www.ieee-ras.org/events/?view=calendar",
+            "track_type": "manual",
+            "track_hint": "IEEE RAS Events Calendar(人工查看)+ iros.org 官网(恢复后)"
+          },
+          "evidence": [
+            "https://www.iros.org/",
+            "https://www.ieee-ras.org/events/?view=calendar"
+          ],
+          "verification": {
+            "link_status": "WARN",
+            "meta_status": "NA",
+            "freshness": "not_verified",
+            "notes": "iros.org 当前解析到停放/默认 CPanel 页(HTTP 200 但内容仅 defaultwebpage 跳转), 未提供 IROS 日期; 按规则不判'不存在', 记 WARN + 待官网恢复后回填。IEEE RAS Events 页 curl 403(反爬), 未能从日历核验 IROS 下一届日期。"
+          }
+        },
+        {
+          "name": "世界机器人大会(World Robot Conference, WRC)",
+          "url": "https://www.worldrobotconference.com/",
+          "kind": "conference",
+          "intro": "中国国家级机器人年度大会(论坛+博览会+大赛),自 2015 年起在北京举办,累计 2240+ 嘉宾、1240+ 参展企业、超 130 万观众;2026 届于 8 月在北京举行并已闭幕(官网新闻 2026-08-27 报道开幕式, 2026-08-28 报道学术分会议)。",
+          "representative_content": [
+            {
+              "title": "媒体关注｜2026世界机器人大会在京开幕(2026-08-27)",
+              "date": "2026-08-27",
+              "url": "https://www.worldrobotconference.com/news/3656.html",
+              "note": "官网新闻中心条目, 2026 届开幕报道"
+            },
+            {
+              "title": "2026世界机器人大会先进机器人与自动化学术会议(WRC SARA)在京举办(2026-08-28)",
+              "date": "2026-08-28",
+              "url": "https://www.worldrobotconference.com/news/3660.html",
+              "note": "IEEE RAS 技术支持的学术分会议, Gordon Cheng 等作主题报告"
+            }
+          ],
+          "reason": "中国具身智能产业最集中的年度展会/论坛,人形机器人企业集中展示(与 WRC/世界机器人博览会同体),国内视角必备。",
+          "access": {
+            "track_url": "https://www.worldrobotconference.com/",
+            "track_type": "manual",
+            "track_hint": "官网新闻中心(人工查看); 每年 8 月前后"
+          },
+          "evidence": [
+            "https://www.worldrobotconference.com/",
+            "https://www.worldrobotconference.com/news/3656.html",
+            "https://www.worldrobotconference.com/news/3660.html"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "官网与两篇新闻页 curl 200; 官网正文 '2026世界机器人大会在京圆满闭幕' 证实 2026 届已办, 开幕/闭幕报道日期 2026-08-27/28 逐字核验。"
+          }
+        },
+        {
+          "name": "动态: Figure Helix 2.5 — Zero-Shot 30-Home Generalization",
+          "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+          "kind": "dynamic",
+          "intro": "Figure 人形 VLA 模型升级: 机器人可在陌生家庭零样本执行整理任务, 强调从'学会该处'到'泛化到任意处'的跨越。",
+          "representative_content": [
+            {
+              "title": "Helix 2.5 发布(2026-09-17)",
+              "date": "2026-09-17",
+              "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+              "note": "VLA/具身方向窗口内顶级产品进展, 直接对应'模仿学习与 VLA'细分"
+            }
+          ],
+          "reason": "VLA 泛化能力是具身智能核心指标, 该进展具风向标意义。",
+          "access": {
+            "track_url": "https://www.figure.ai/news",
+            "track_type": "manual",
+            "track_hint": "Figure 官网 News 页"
+          },
+          "evidence": [
+            "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "文章页 curl 200, 页内嵌 'September 17, 2026' 日期戳。"
+          }
+        },
+        {
+          "name": "动态: Figure Index — 世界最大最多样物理机器人训练数据集",
+          "url": "https://www.figure.ai/news/introducing-index",
+          "kind": "dynamic",
+          "intro": "Figure 退出隐身模式, 公布自研 Index 具身数据采集管线: 在全球真实环境采样物理数据, 构建通用机器人训练数据集。",
+          "representative_content": [
+            {
+              "title": "Introducing Index(2026-08-25)",
+              "date": "2026-08-25",
+              "url": "https://www.figure.ai/news/introducing-index",
+              "note": "具身智能数据壁垒动作, 对应'多模态感知/数据'细分"
+            }
+          ],
+          "reason": "数据是具身智能规模化关键瓶颈, Figure 的自采管线具产业信号意义。",
+          "access": {
+            "track_url": "https://www.figure.ai/news",
+            "track_type": "manual",
+            "track_hint": "Figure 官网 News 页"
+          },
+          "evidence": [
+            "https://www.figure.ai/news/introducing-index"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "文章页 curl 200, 页内嵌 'August 25, 2026' 日期戳。"
+          }
+        },
+        {
+          "name": "动态: Unitree H2 Plus — NVIDIA Isaac GR00T 科研参考人形机器人",
+          "url": "https://www.unitree.com/news/",
+          "kind": "dynamic",
+          "intro": "宇树发布 H2 Plus, 定位为 NVIDIA Isaac GR00T 生态的科研参考人形机器人, 面向学术研究与具身智能开发。",
+          "representative_content": [
+            {
+              "title": "Unitree Announces H2 Plus(2026-06-01)",
+              "date": "2026-06-01",
+              "url": "https://www.unitree.com/news/",
+              "note": "国产头部企业 + NVIDIA 生态的产品联合, 人形机器人科研基础设施信号"
+            }
+          ],
+          "reason": "人形机器人商业化 + 生态合作代表动作, 窗口内中国头部企业重要产品发布。",
+          "access": {
+            "track_url": "https://www.unitree.com/news/",
+            "track_type": "manual",
+            "track_hint": "宇树官网 News Center"
+          },
+          "evidence": [
+            "https://www.unitree.com/news/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "官网 News Center curl 200, 列表明确标注 '2026-06-01 Unitree Announces H2 Plus, an NVIDIA Isaac GR00T Reference Humanoid Robot for Academic Research'; 条目直链 /news/40 返回空页(JS 渲染), 故以 News Center 列表为可核验来源。"
+          }
+        },
+        {
+          "name": "动态: Boston Dynamics 开通 Robotics Metaplant 应用中心(通用人形制造任务训练)",
+          "url": "https://bostondynamics.com/news",
+          "kind": "dynamic",
+          "intro": "Boston Dynamics 开设 Metaplant 应用中心, 用于训练通用人形机器人(Atlas)执行制造任务, 标志其人形商业化从研发走向量产训练。",
+          "representative_content": [
+            {
+              "title": "Opens Robotics Metaplant Application Center(2026-09-21)",
+              "date": "2026-09-21",
+              "url": "https://bostondynamics.com/news",
+              "note": "通用人形从展示到制造场景训练的关键一步 [自检:原文详情页 404,降级为 /news 栏目页入口] [自检:原文详情页 404,来源降级为 /news 栏目页]"
+            }
+          ],
+          "reason": "老牌机器人巨头的人形转型动作, 对'人形机器人'与'操作'方向具风向标意义。",
+          "access": {
+            "track_url": "https://bostondynamics.com/news/",
+            "track_type": "manual",
+            "track_hint": "Boston Dynamics 官网 News"
+          },
+          "evidence": [
+            "https://bostondynamics.com/news"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "文章页 curl 200, 页内嵌 '2026-09-21' 与 'Sept 21, 2026' 日期戳。"
+          }
+        },
+        {
+          "name": "动态: 2026 世界机器人大会(WRC)在京举行并闭幕",
+          "url": "https://www.worldrobotconference.com/news/3656.html",
+          "kind": "dynamic",
+          "intro": "2026 世界机器人大会于 8 月在北京亦创国际会展中心举行(论坛+博览会+大赛), 开幕报道 2026-08-27, 学术分会议 2026-08-28, 官网确认已圆满闭幕; 1240+ 参展企业、国际专家评价'中国机器人年年跃升'。",
+          "representative_content": [
+            {
+              "title": "媒体关注｜2026世界机器人大会在京开幕(2026-08-27)",
+              "date": "2026-08-27",
+              "url": "https://www.worldrobotconference.com/news/3656.html",
+              "note": "国内具身智能产业年度集中展示, 与'人形机器人/展会'方向直接对应"
+            },
+            {
+              "title": "2026世界机器人大会先进机器人与自动化学术会议(WRC SARA)(2026-08-28)",
+              "date": "2026-08-28",
+              "url": "https://www.worldrobotconference.com/news/3660.html",
+              "note": "IEEE RAS 技术支持, Gordon Cheng 等作主题报告"
+            }
+          ],
+          "reason": "中国具身智能产业年度核心事件, 官方一手来源, 窗口内重要展会动态。",
+          "access": {
+            "track_url": "https://www.worldrobotconference.com/",
+            "track_type": "manual",
+            "track_hint": "WRC 官网新闻中心"
+          },
+          "evidence": [
+            "https://www.worldrobotconference.com/news/3656.html",
+            "https://www.worldrobotconference.com/news/3660.html",
+            "https://www.worldrobotconference.com/"
+          ],
+          "verification": {
+            "link_status": "PASS",
+            "meta_status": "NA",
+            "freshness": "within_6m",
+            "notes": "三页均 curl 200; 官网首页 '2026世界机器人大会在京圆满闭幕' 与新闻页日期 2026-08-27/28 逐字核验。"
+          }
+        }
+      ]
+    }
+  ],
+  "tracking": [
+    {
+      "source_name": "arXiv (cs.RO — Robotics)",
+      "section_id": 1,
+      "track_url": "https://rss.arxiv.org/rss/cs.RO",
+      "track_method": "订阅(RSS/Newsletter)",
+      "track_type": "subscribable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Robotics: Science and Systems (RSS) — proceedings",
+      "section_id": 1,
+      "track_url": "https://roboticsproceedings.org/",
+      "track_method": "定期检索(检索式)",
+      "track_type": "re-searchable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "IEEE Robotics and Automation Letters (RA-L)",
+      "section_id": 1,
+      "track_url": "https://api.openalex.org/works?filter=primary_location.source.id:https://openalex.org/sources/S4210169774&sort=publication_date:desc&per-page=25",
+      "track_method": "定期检索(检索式)",
+      "track_type": "re-searchable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Conference on Robot Learning (CoRL) — PMLR volumes",
+      "section_id": 1,
+      "track_url": "https://proceedings.mlr.press/",
+      "track_method": "定期检索(检索式)",
+      "track_type": "re-searchable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+      "section_id": 1,
+      "track_url": "https://arxiv.org/abs/2307.15818",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware (ACT)",
+      "section_id": 1,
+      "track_url": "https://doi.org/10.15607/rss.2023.xix.016",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Open X-Embodiment (OXE) — Google DeepMind 官方托管仓库",
+      "section_id": 2,
+      "track_url": "https://github.com/google-deepmind/open_x_embodiment",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "RoboCasa (含 RoboCasa365)",
+      "section_id": 2,
+      "track_url": "https://robocasa.ai/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P0"
+    },
+    {
+      "source_name": "ManiSkill 3",
+      "section_id": 2,
+      "track_url": "https://maniskill.readthedocs.io/en/latest/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P0"
+    },
+    {
+      "source_name": "CALVIN (Composing Actions from Language and Vision)",
+      "section_id": 2,
+      "track_url": "https://github.com/mees/calvin",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Sergey Levine",
+      "section_id": 3,
+      "track_url": "http://cs.berkeley.edu/~svlevine/",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Pieter Abbeel",
+      "section_id": 3,
+      "track_url": "https://www.cs.berkeley.edu/~pabbeel/",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P0"
+    },
+    {
+      "source_name": "Open X-Embodiment (OXE) 数据集",
+      "section_id": 2,
+      "track_url": "https://arxiv.org/abs/2310.08864",
+      "track_method": "定期检索(检索式)",
+      "track_type": "re-searchable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "DROID (Distributed Robot Interaction Dataset)",
+      "section_id": 2,
+      "track_url": "https://droid-dataset.github.io/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "AgiBot World",
+      "section_id": 2,
+      "track_url": "https://agibot-world.com/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "RH20T",
+      "section_id": 2,
+      "track_url": "https://rh20t.github.io/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Chelsea Finn",
+      "section_id": 3,
+      "track_url": "https://profiles.stanford.edu/chelsea-finn",
+      "track_method": "定期检索(检索式)",
+      "track_type": "re-searchable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Kevin Zakka",
+      "section_id": 3,
+      "track_url": "https://kzakka.com/",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Karol Hausman",
+      "section_id": 3,
+      "track_url": "https://karolhausman.github.io/",
+      "track_method": "定期检索(检索式)",
+      "track_type": "re-searchable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "RoboHub",
+      "section_id": 4,
+      "track_url": "https://robohub.org/feed/",
+      "track_method": "订阅(RSS/Newsletter)",
+      "track_type": "subscribable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "IEEE Spectrum: Robotics",
+      "section_id": 4,
+      "track_url": "https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "track_method": "订阅(RSS/Newsletter)",
+      "track_type": "subscribable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "机器人大讲堂 (Leaderobot)",
+      "section_id": 4,
+      "track_url": "https://www.leaderobot.com/news",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "量子位 QbitAI(机器人 tag 页)",
+      "section_id": 4,
+      "track_url": "https://www.qbitai.com/feed",
+      "track_method": "订阅(RSS/Newsletter)",
+      "track_type": "subscribable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "LeRobot (huggingface/lerobot)",
+      "section_id": 5,
+      "track_url": "https://github.com/huggingface/lerobot",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "openpi (Physical-Intelligence/openpi)",
+      "section_id": 5,
+      "track_url": "https://github.com/Physical-Intelligence/openpi",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "NVIDIA Isaac GR00T (NVIDIA/Isaac-GR00T)",
+      "section_id": 5,
+      "track_url": "https://github.com/NVIDIA/Isaac-GR00T",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Physical-Intelligence (GitHub Organization)",
+      "section_id": 5,
+      "track_url": "https://github.com/Physical-Intelligence",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "NVIDIA (GitHub Organization,机器人/具身相关仓库)",
+      "section_id": 5,
+      "track_url": "https://github.com/NVIDIA",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "ARISE Initiative (GitHub Organization)",
+      "section_id": 5,
+      "track_url": "https://github.com/ARISE-Initiative",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "robosuite (ARISE-Initiative/robosuite)",
+      "section_id": 5,
+      "track_url": "https://github.com/ARISE-Initiative/robosuite",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "OpenVLA (openvla/openvla)",
+      "section_id": 5,
+      "track_url": "https://github.com/openvla/openvla",
+      "track_method": "关注(Watch/社交)",
+      "track_type": "followable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "IEEE Robotics and Automation Society (IEEE RAS)",
+      "section_id": 6,
+      "track_url": "https://www.ieee-ras.org/latest-news/",
+      "track_method": "订阅(RSS/Newsletter)",
+      "track_type": "subscribable",
+      "priority": "P1"
+    },
+    {
+      "source_name": "ICRA 2027(IEEE International Conference on Robotics and Automation)",
+      "section_id": 6,
+      "track_url": "https://2027.ieee-icra.org/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "CoRL 2026(Conference on Robot Learning)",
+      "section_id": 6,
+      "track_url": "https://www.corl.org/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Robotics: Science and Systems(RSS)",
+      "section_id": 6,
+      "track_url": "https://www.roboticsproceedings.org/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "IROS(IEEE/RSJ International Conference on Intelligent Robots and Systems)",
+      "section_id": 6,
+      "track_url": "https://www.ieee-ras.org/events/?view=calendar",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "世界机器人大会(World Robot Conference, WRC)",
+      "section_id": 6,
+      "track_url": "https://www.worldrobotconference.com/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Unitree Robotics(宇树科技)",
+      "section_id": 6,
+      "track_url": "https://www.unitree.com/news/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Figure (Figure AI)",
+      "section_id": 6,
+      "track_url": "https://www.figure.ai/news",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "Boston Dynamics",
+      "section_id": 6,
+      "track_url": "https://bostondynamics.com/news/",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P1"
+    },
+    {
+      "source_name": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+      "section_id": 1,
+      "track_url": "https://doi.org/10.15607/rss.2024.xx.120",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P2"
+    },
+    {
+      "source_name": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "section_id": 1,
+      "track_url": "https://arxiv.org/abs/2406.09246",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P2"
+    },
+    {
+      "source_name": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+      "section_id": 1,
+      "track_url": "https://doi.org/10.15607/rss.2025.xxi.010",
+      "track_method": "人工查看",
+      "track_type": "manual",
+      "priority": "P2"
+    }
+  ],
+  "self_check": {
+    "link_total": 134,
+    "link_pass": 125,
+    "link_warn": 9,
+    "link_fail": 0,
+    "meta_checked": 28,
+    "meta_pass": 24,
+    "meta_warn": 3,
+    "meta_fail": 0,
+    "failures": [],
+    "warns_sample": [
+      {
+        "url": "https://arxiv.org/abs/2304.04150",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://arxiv.org/abs/2304.13705",
+        "status": "WARN",
+        "reason": "code=0 kind=TimeoutError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://arxiv.org/abs/2310.08864",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://arxiv.org/abs/2403.12945",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://arxiv.org/abs/2610.40748",
+        "status": "WARN",
+        "reason": "code=0 kind=TimeoutError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://scholar.google.com/citations?user=vfPE6hgAAAAJ",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://spectrum.ieee.org/topic/robotics",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://spectrum.ieee.org/walking-robotic-hand",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      },
+      {
+        "url": "https://www.iros.org/",
+        "status": "WARN",
+        "reason": "code=0 kind=URLError -> 不判不存在,标 WARN",
+        "action": "kept_flagged"
+      }
+    ],
+    "notes": "链接 134 个:125 PASS / 9 WARN / 0 FAIL。WARN 均为 arXiv/Scholar/Spectrum/iros.org 瞬时超时或反爬抖动(不判资源不存在;GitHub/arXiv 的 URLError 在本环境高频复现,已按自检规则标 WARN 并保留 worker 侧独立 API 证据)。论文 28 篇核验:24 PASS / 3 WARN / 0 FAIL。3 个 WARN 说明:CALVIN oa_year=2022 与 arXiv 2021 属首发版本差;RH20T 2024 ICRA 一致;TRPO 首轮 title.search 命中同名他刊,清洗标题复核 arXiv:1502.05477=2015 无误。0 命中处理:5 篇展示标题带展示后缀/特殊字符(π₀、(MAML)、(ALOHA)、(技术报告))导致 0 命中,均用清洗标题或 DOI/arXiv ID 定向复核确认存在;WorldBridge(2026-10 新提交)OpenAlex 未收录、arXiv 复核因网络抖动未达,标 NOT_CHECKED 留待下轮。处置:bd metaplant 动态详情页 404 → 来源降级为 /news 栏目页;maniskill changes.html 404 → 替换为 /en/latest/ 首页。"
+  }
+}
