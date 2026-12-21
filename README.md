@@ -19,16 +19,25 @@ domain-scout 是一个领域信息源发现 skill:输入一个领域名,产出�
 ```
 skill/domain-scout/
 ├── SKILL.md                 # skill 主文件:触发条件、铁律、运行流程、数量目标
-├── INTRO.md                 # 设计介绍:背景、执行链路、字段表
-├── USAGE.md                 # 使用说明与常见问题
 ├── references/
 │   ├── report-template.md   # 报告渲染模板
 │   ├── schemas/             # 4 个 JSON schema:domain-plan / worker-result / report / audit
 │   └── workers/             # 六板块 worker 任务书(01-papers ~ 06-industry)
 └── scripts/                 # 聚合、核验、回填、渲染四个 Python 脚本
+docs/
+├── DESIGN.md                # v1 冻结设计书
+├── INTRO.md                 # 设计介绍:背景、执行链路、字段表
+└── USAGE.md                 # 使用说明与常见问题
 source-maps/                 # 交付物样例:具身智能域三件套(报告 + json + audit)
-docs/DESIGN.md               # v1 冻结设计书
 ```
+
+## 安装
+
+**方式一(推荐):让 Agent 直接装。** 在 Claude Code、Codex 等支持 agent skill 安装的工具里,直接说:
+
+> 帮我安装这个 skill:https://github.com/JingLu7/domain-scout-skill
+
+**方式二:手动。** 把本仓库 `skill/domain-scout/` 整个目录复制进你的 Agent 的 skills 目录即可,无额外依赖(脚本只用 Python 标准库)。
 
 ## 怎么用
 
@@ -37,7 +46,7 @@ docs/DESIGN.md               # v1 冻结设计书
 3. Agent 触发 skill,依次执行:歧义门禁 -> 领域拆解 -> 六个并行 worker -> 聚合&验证 -> 渲染交付;
 4. 拿到三份文件:`<domain>.md`(完整报告)、`<domain>.json`(唯一事实来源)、`<domain>.audit.json`(决策日志)。
 
-详细步骤、输入输出、运行环境与常见问题见 [USAGE.md](skill/domain-scout/USAGE.md)。
+详细步骤、输入输出、运行环境与常见问题见 [docs/USAGE.md](docs/USAGE.md)。
 
 ## 样例输出
 
@@ -46,7 +55,7 @@ docs/DESIGN.md               # v1 冻结设计书
 ## 设计文档
 
 - [docs/DESIGN.md](docs/DESIGN.md) — v1 冻结设计书:定位、报告骨架、数量目标、三层评测边界、未决项
-- [skill/domain-scout/INTRO.md](skill/domain-scout/INTRO.md) — 执行链路逐节说明:歧义门禁、领域拆解、六 worker、聚合&验证、交付
+- [docs/INTRO.md](docs/INTRO.md) — 执行链路逐节说明:歧义门禁、领域拆解、六 worker、聚合&验证、交付
 
 ## 状态
 

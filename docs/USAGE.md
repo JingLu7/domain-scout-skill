@@ -1,10 +1,16 @@
 # domain-scout 使用说明与常见问题
 
-本文回答三个问题:怎么装、怎么用、遇到异常状态怎么办。设计原理见 [INTRO.md](INTRO.md),冻结规格见 [docs/DESIGN.md](../../docs/DESIGN.md)。
+本文回答三个问题:怎么装、怎么用、遇到异常状态怎么办。设计原理见 [INTRO.md](INTRO.md),冻结规格见 [docs/DESIGN.md](DESIGN.md)。
 
 ## 安装
 
-1. 把 `skill/domain-scout/` 整个目录(含 `SKILL.md`、`references/`、`scripts/`)复制到你的 Agent 的 skills 目录。任意支持 skill + subagent 的 Agent 都可以用,skill 本体不绑定具体实现;
+**方式一(推荐):让 Agent 直接装。** 在 Claude Code、Codex 等支持 agent skill 安装的工具里,直接说:
+
+> 帮我安装这个 skill:https://github.com/JingLu7/domain-scout-skill
+
+**方式二:手动。**
+
+1. 把本仓库 `skill/domain-scout/` 整个目录(含 `SKILL.md`、`references/`、`scripts/`)复制到你的 Agent 的 skills 目录。任意支持 skill + subagent 的 Agent 都可以用,skill 本体不绑定具体实现;
 2. 无需安装依赖:六个脚本只用 Python 标准库(urllib、json、concurrent.futures),核验脚本出网访问 OpenAlex / Crossref / arXiv 的公开 API,免 key;
 3. 确认 Agent 能并行派发 subagent(六个 worker 并行是链路设计的一部分,串行执行也能跑,只是慢)。
 
